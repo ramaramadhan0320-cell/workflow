@@ -28,3 +28,151 @@ model User {
 
   @@map("users")
 }
+
+model Task {
+  id         Int       @id @default(autoincrement())
+  task_name  String    @db.VarChar(255)
+  consumer   String?   @db.VarChar(255)
+  status     String?   @default("pending") @db.VarChar(50)
+  date_entry DateTime? @db.Date
+  image      String?   @db.VarChar(255)
+  note       String?   @db.Text
+
+  @@map("tasks")
+}
+
+model Payment {
+  id             Int       @id @default(autoincrement())
+  task_id        Int?
+  amount         Decimal?  @db.Decimal(15, 2)
+  payment_method String?   @db.VarChar(50)
+  status         String?   @default("unpaid") @db.VarChar(50)
+  payment_date   DateTime? @db.Date
+  invoice_date   DateTime? @db.Date
+  due_date       DateTime? @db.Date
+  remarks        String?   @db.Text
+  created_at     DateTime? @default(now())
+  updated_at     DateTime? @updatedAt
+
+  @@map("payments")
+}
+
+model Kehadiran {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  tanggal    DateTime  @db.Date
+  status     String    @db.VarChar(50)
+  created_at DateTime? @default(now())
+
+  @@map("kehadiran")
+}
+
+model AttendanceLog {
+  id        Int       @id @default(autoincrement())
+  user_id   Int?
+  username  String?   @db.VarChar(100)
+  scan_time DateTime? @default(now())
+  status    String?   @db.VarChar(50)
+  device_id String?   @db.VarChar(100)
+
+  @@map("attendance_logs")
+}
+
+model IotAttendance {
+  id         Int       @id @default(autoincrement())
+  user_id    Int?
+  status     String?   @db.VarChar(50)
+  scan_time  DateTime? @default(now())
+  image_path String?   @db.VarChar(255)
+  device_id  String?   @db.VarChar(100)
+  qr_content String?   @db.Text
+  is_valid   Boolean   @default(true)
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  @@map("iot_attendance")
+}
+
+model IotDevice {
+  id          Int       @id @default(autoincrement())
+  device_name String    @db.VarChar(100)
+  device_ip   String    @db.VarChar(100)
+  device_port Int?      @default(80)
+  stream_path String?   @db.VarChar(255)
+  status      String?   @default("offline") @db.VarChar(50)
+  last_seen   DateTime?
+  location    String?   @db.VarChar(150)
+  created_at  DateTime? @default(now())
+  updated_at  DateTime? @updatedAt
+
+  @@map("iot_devices")
+}
+
+model Bonus {
+  id      Int      @id @default(autoincrement())
+  user_id Int
+  tanggal DateTime @db.Date
+  nominal Decimal  @db.Decimal(15, 2)
+
+  @@map("bonus")
+}
+
+model Cashbon {
+  id      Int      @id @default(autoincrement())
+  user_id Int
+  tanggal DateTime @db.Date
+  nominal Decimal  @db.Decimal(15, 2)
+
+  @@map("cashbon")
+}
+
+model SlipGaji {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  filename   String    @db.VarChar(255)
+  status     String?   @default("pending") @db.VarChar(50)
+  sent_at    DateTime?
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  @@map("slip_gaji")
+}
+
+model WithdrawalBypass {
+  id             Int       @id @default(autoincrement())
+  user_id        Int
+  admin_id       Int?
+  admin_username String?   @db.VarChar(100)
+  bypass_token   String?   @db.VarChar(255)
+  created_at     DateTime? @default(now())
+  expires_at     DateTime?
+  is_active      Boolean   @default(true)
+
+  @@map("withdrawal_bypass")
+}
+
+model Report {
+  id                Int       @id @default(autoincrement())
+  user_id           Int?
+  nama_transaksi    String    @db.VarChar(255)
+  harga             Decimal?  @db.Decimal(15, 2)
+  harga_masuk       Decimal?  @db.Decimal(15, 2)
+  tanggal_transaksi DateTime? @db.Date
+  tipe_transaksi    String?   @db.VarChar(50)
+  created_at        DateTime? @default(now())
+  updated_at        DateTime? @updatedAt
+
+  @@map("reports")
+}
+
+model Announcement {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  title      String    @db.VarChar(255)
+  content    String    @db.Text
+  status     String?   @default("pending") @db.VarChar(50)
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  @@map("announcements")
+}
