@@ -1,79 +1,84 @@
-import Link from "next/link";
-import {
-  LayoutDashboard,
-  Clock,
-  CheckSquare,
-  CreditCard,
-  ShieldCheck,
-  FileBarChart,
-  Megaphone,
-  FolderOpen,
-  Cpu,
-  Users,
-  UserCircle,
-  LogOut,
-} from "lucide-react";
+import { Building2, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const NAV_ITEMS = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/absensi", label: "Absensi", icon: Clock },
-  { href: "/detail", label: "Tasks", icon: CheckSquare },
-  { href: "/payment", label: "Payment", icon: CreditCard },
-  { href: "/payment-management", label: "Payment Mgmt", icon: ShieldCheck },
-  { href: "/report", label: "Report", icon: FileBarChart },
-  { href: "/announcement", label: "Announcement", icon: Megaphone },
-  { href: "/bank-file", label: "Bank File", icon: FolderOpen },
-  { href: "/integration", label: "IoT Scanner", icon: Cpu },
-  { href: "/roles", label: "Roles", icon: Users },
-  { href: "/profile", label: "Profile", icon: UserCircle },
-];
+import { SidebarNav } from "@/components/sidebar-nav";
 
 export function AppShell({
   username,
   role,
   title,
+  subtitle,
   children,
 }: {
   username: string;
   role: string;
   title: string;
+  subtitle?: string;
   children: React.ReactNode;
 }) {
+  const initials = username.slice(0, 2).toUpperCase();
+
   return (
-    <div className="flex min-h-screen bg-muted/30">
-      <aside className="hidden w-60 shrink-0 border-r bg-background p-4 md:flex md:flex-col">
-        <div className="mb-6 px-2">
-          <h2 className="text-lg font-bold tracking-tight">Workflow</h2>
-          <p className="text-xs text-muted-foreground">
-            {username} · {role}
-          </p>
+    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-950 text-slate-100 md:flex">
+        <div className="flex h-16 items-center gap-3 border-b border-slate-800 px-5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
+            <Building2 className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-sm font-bold tracking-tight text-white">Workflow ERP</p>
+            <p className="text-[11px] text-slate-400">Enterprise Operations</p>
+          </div>
         </div>
-        <nav className="flex-1 space-y-1">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+
+        <div className="flex-1 overflow-y-auto px-3 py-3">
+          <SidebarNav />
+        </div>
+
+        <div className="border-t border-slate-800 p-3">
+          <div className="mb-2 flex items-center gap-2.5 rounded-md bg-slate-900 px-3 py-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600/20 text-xs font-bold text-blue-400">
+              {initials}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-white">{username}</p>
+              <p className="truncate text-[11px] capitalize text-slate-400">{role}</p>
+            </div>
+          </div>
+          <form action="/logout" method="POST">
+            <Button
+              type="submit"
+              variant="ghost"
+              size="sm"
+              className="w-full justify-start gap-2 text-slate-300 hover:bg-red-950/50 hover:text-red-400"
             >
-              <Icon className="h-4 w-4" />
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <form action="/logout" method="POST" className="pt-4 border-t">
-          <Button type="submit" variant="ghost" className="w-full justify-start gap-2 text-destructive">
-            <LogOut className="h-4 w-4" />
-            Logout
-          </Button>
-        </form>
+              <LogOut className="h-4 w-4" />
+              Sign Out
+            </Button>
+          </form>
+        </div>
       </aside>
-      <div className="flex-1 flex flex-col">
-        <header className="flex h-14 items-center justify-between border-b bg-background px-6">
-          <h1 className="text-lg font-semibold">{title}</h1>
-          <span className="text-sm text-muted-foreground md:hidden">{username}</span>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-white/95 px-6 backdrop-blur">
+          <div>
+            <div className="flex items-center gap-1.5 text-xs text-slate-500">
+              <span>Workflow ERP</span>
+              <span>/</span>
+              <span className="font-medium text-slate-900">{title}</span>
+            </div>
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900">{title}</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            {subtitle && (
+              <span className="hidden text-xs text-slate-500 sm:inline">{subtitle}</span>
+            )}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Online
+            </span>
+          </div>
         </header>
-        <main className="flex-1 p-6">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 p-6">{children}</main>
       </div>
     </div>
   );

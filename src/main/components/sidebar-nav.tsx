@@ -1,0 +1,82 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard,
+  Clock,
+  CheckSquare,
+  CreditCard,
+  ShieldCheck,
+  FileBarChart,
+  Megaphone,
+  FolderOpen,
+  Cpu,
+  Users,
+  UserCircle,
+} from "lucide-react";
+
+const NAV_GROUPS = [
+  {
+    label: "Overview",
+    items: [{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }],
+  },
+  {
+    label: "Operations",
+    items: [
+      { href: "/detail", label: "Task Management", icon: CheckSquare },
+      { href: "/absensi", label: "Attendance", icon: Clock },
+      { href: "/integration", label: "IoT Scanner", icon: Cpu },
+    ],
+  },
+  {
+    label: "Finance & HR",
+    items: [
+      { href: "/payment", label: "Payroll & Slip", icon: CreditCard },
+      { href: "/payment-management", label: "Payment Mgmt", icon: ShieldCheck },
+      { href: "/report", label: "Financial Report", icon: FileBarChart },
+    ],
+  },
+  {
+    label: "Organization",
+    items: [
+      { href: "/announcement", label: "Announcements", icon: Megaphone },
+      { href: "/bank-file", label: "Document Vault", icon: FolderOpen },
+      { href: "/roles", label: "Users & Roles", icon: Users },
+      { href: "/profile", label: "My Profile", icon: UserCircle },
+    ],
+  },
+];
+
+export function SidebarNav() {
+  const pathname = usePathname();
+
+  return (
+    <nav className="flex-1 space-y-5 overflow-y-auto py-2">
+      {NAV_GROUPS.map((group) => (
+        <div key={group.label} className="space-y-1">
+          <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            {group.label}
+          </p>
+          {group.items.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-slate-800 text-white shadow-xs"
+                    : "text-slate-300 hover:bg-slate-900 hover:text-white"
+                }`}
+              >
+                <Icon className={`h-4 w-4 ${active ? "text-blue-400" : "text-slate-400"}`} />
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
+    </nav>
+  );
+}

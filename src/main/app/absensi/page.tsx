@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
+import { StatusBadge } from "@/components/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function AbsensiPage() {
@@ -13,19 +14,33 @@ export default async function AbsensiPage() {
     .catch(() => []);
 
   return (
-    <AppShell username={auth.username} role={auth.role} title="Absensi">
-      <Card>
-        <CardHeader>
-          <CardTitle>Riwayat Kehadiran</CardTitle>
+    <AppShell username={auth.username} role={auth.role} title="Attendance" subtitle={`${records.length} logs`}>
+      <Card className="border-slate-200">
+        <CardHeader className="border-b bg-slate-50/60 py-3.5">
+          <CardTitle className="text-sm font-semibold">Riwayat Kehadiran</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y text-sm">
-          {records.map((r) => (
-            <div key={r.id} className="flex items-center justify-between py-2">
-              <span>{r.tanggal.toISOString().slice(0, 10)}</span>
-              <span className="rounded bg-muted px-2 py-0.5 text-xs font-medium">{r.status}</span>
-            </div>
-          ))}
-          {records.length === 0 && <p className="py-4 text-muted-foreground">Belum ada data kehadiran.</p>}
+        <CardContent className="p-0 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th className="px-5 py-3">Tanggal</th>
+                <th className="px-5 py-3 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {records.map((r) => (
+                <tr key={r.id} className="hover:bg-slate-50">
+                  <td className="px-5 py-3 font-medium text-slate-900">{r.tanggal.toISOString().slice(0, 10)}</td>
+                  <td className="px-5 py-3 text-right"><StatusBadge status={r.status} /></td>
+                </tr>
+              ))}
+              {records.length === 0 && (
+                <tr>
+                  <td colSpan={2} className="px-5 py-10 text-center text-slate-500">Belum ada data kehadiran.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </CardContent>
       </Card>
     </AppShell>

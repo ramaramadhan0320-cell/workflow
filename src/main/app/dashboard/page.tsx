@@ -1,61 +1,107 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { CheckSquare, Users, Megaphone, Cpu, ArrowRight } from "lucide-react";
 import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
+import { StatusBadge } from "@/components/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function DashboardPage() {
   const user = await getAuthFromRequest();
   if (!user) redirect("/login");
 
-  let stats = { tasks: 0, users: 0, announcements: 0, devices: 0 };
-  try {
-    const [tasks, users, announcements, devices] = await Promise.all([
-      prisma.task.count(),
-      prisma.user.count({ where: { deleted_at: null } }),
-      prisma.announcement.count(),
-      prisma.iotDevice.count(),
-    ]);
-    stats = { tasks, users, announcements, devices };
-  } catch {
-    // DB may be offline during local UI preview
-  }
+  const [taskCount, userCount, annCount, deviceCount, recentTasks, recentAnns] = await Promise.all([
+    prisma.task.count().catch(() => 0),
+    prisma.user.count({ where: { deleted_at: null } }).catch(() => 0),
+    prisma.announcement.count().catch(() => 0),
+    prisma.iotDevice.count().catch(() => 0),
+    prisma.task.findMany({ orderBy: { id: "desc" }, take: 5 }).catch(() => []),
+    prisma.announcement.findMany({ orderBy: { created_at: "desc" }, take: 5 }).catch(() => []),
+  ]);
+
+  const kpis = [
+    { label: "Total Tasks", value: taskCount, href: "/detail", icon: CheckSquare, tone: "bg-blue-50 text-blue-600" },
+    { label: "Active Employees", value: userCount, href: "/roles", icon: Users, tone: "bg-emerald-50 text-emerald-600" },
+    { label: "Announcements", value: annCount, href: "/announcement", icon: Megaphone, tone: "bg-amber-50 text-amber-600" },
+    { label: "IoT Devices", value: deviceCount, href: "/integration", icon: Cpu, tone: "bg-violet-50 text-violet-600" },
+  ];
 
   return (
-    <AppShell username={user.username} role={user.role} title="Dashboard">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Tasks</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{stats.tasks}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Active Users</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{stats.users}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Announcements</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{stats.announcements}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">IoT Devices</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{stats.devices}</p>
-          </CardContent>
-        </Card>
+    <AppShell username={user.username} role={user.role} title="Executive Dashboard" subtitle="Ringkasan operasional real-time">
+      <div className="space-y-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {kpis.map(({ label, value, href, icon: Icon, tone }) => (
+            <Link key={label} href={href} className="group block">
+              <Card className="border-slate-200 transition-all group-hover:border-slate-300 group-hover:shadow-sm">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    {label}
+                  </CardTitle>
+                  <div className={`rounded-md p-2 ${tone}`}>
+                    <Icon className="h-4 w-4" />
+                  </div>
+                </CardHeader>
+                <CardContent className="flex items-end justify-between">
+                  <p className="text-3xl font-bold tracking-tight text-slate-900">{value}</p>
+                  <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-700" />
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Card className="border-slate-200">
+            <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/60 py-3.5">
+              <CardTitle className="text-sm font-semibold">Recent Tasks</CardTitle>
+              <Link href="/detail" className="text-xs font-medium text-blue-600 hover:underline">
+                View all
+              </Link>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="divide-y text-sm">
+                {recentTasks.map((t) => (
+                  <div key={t.id} className="flex items-center justify-between px-5 py-3 hover:bg-slate-50">
+                    <div>
+                      <p className="font-medium text-slate-900">{t.task_name}</p>
+                      <p className="text-xs text-slate-500">{t.consumer ?? "Internal"}</p>
+                    </div>
+                    <StatusBadge status={t.status} />
+                  </div>
+                ))}
+                {recentTasks.length === 0 && (
+                  <p className="px-5 py-8 text-center text-sm text-slate-500">Belum ada data task.</p>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-slate-200">
+            <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/60 py-3.5">
+              <CardTitle className="text-sm font-semibold">Latest Announcements</CardTitle>
+              <Link href="/announcement" className="text-xs font-medium text-blue-600 hover:underline">
+                View all
+              </Link>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="divide-y text-sm">
+                {recentAnns.map((a) => (
+                  <div key={a.id} className="flex items-center justify-between px-5 py-3 hover:bg-slate-50">
+                    <div className="min-w-0 pr-4">
+                      <p className="truncate font-medium text-slate-900">{a.title}</p>
+                      <p className="truncate text-xs text-slate-500">{a.content}</p>
+                    </div>
+                    <StatusBadge status={a.status} />
+                  </div>
+                ))}
+                {recentAnns.length === 0 && (
+                  <p className="px-5 py-8 text-center text-sm text-slate-500">Belum ada pengumuman.</p>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </AppShell>
   );
