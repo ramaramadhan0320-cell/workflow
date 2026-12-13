@@ -2,8 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { sanitizeUser, signToken, verifyPassword } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!checkRateLimit(`android_login:${ip}`, 5, 60_000)) {
+    return NextResponse.json(
+      { status: 429, message: "Terlalu banyak percobaan login. Silakan coba lagi nanti." },
+      { status: 429 }
+    );
+  }
   const body = await req.json().catch(() => ({}));
   const username = String(body.username || "").trim();
   const password = String(body.password || "");

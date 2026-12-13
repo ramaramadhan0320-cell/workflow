@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { SESSION_COOKIE, signToken, verifyPassword, JWT_TTL } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!checkRateLimit(`web_login:${ip}`, 5, 60_000)) {
+    return NextResponse.json(
+      { status: 429, message: "Terlalu banyak percobaan login. Coba lagi dalam 1 menit." },
+      { status: 429 }
+    );
+  }
   const contentType = req.headers.get("content-type") || "";
   let username = "";
   let password = "";
