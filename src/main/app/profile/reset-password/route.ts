@@ -11,6 +11,13 @@ export async function POST(req: NextRequest) {
   const currentPassword = String(body.current_password || body.old_password || "");
   const newPassword = String(body.new_password || "");
 
+  if (!currentPassword) {
+    return NextResponse.json(
+      { status: 400, message: "Password lama wajib diisi" },
+      { status: 400 }
+    );
+  }
+
   if (newPassword.length < 6) {
     return NextResponse.json(
       { status: 400, message: "Password baru minimal 6 karakter" },
@@ -21,7 +28,7 @@ export async function POST(req: NextRequest) {
   const user = await prisma.user.findUnique({ where: { id: Number(auth.sub) } });
   if (!user) return NextResponse.json({ status: 404, message: "User tidak ditemukan" }, { status: 404 });
 
-  if (currentPassword && !(await verifyPassword(currentPassword, user.password))) {
+  if (!(await verifyPassword(currentPassword, user.password))) {
     return NextResponse.json({ status: 400, message: "Password lama salah" }, { status: 400 });
   }
 
