@@ -2,9 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 import { getAuthFromRequest } from "@/lib/request-auth";
-import { sanitizeFilename } from "@/lib/files";
+import { getBankUploadDir, sanitizeFilename } from "@/lib/files";
 
-const BANK_DIR = path.join(process.cwd(), "uploads", "bank-files");
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
 const ALLOWED_EXT = new Set([".pdf", ".png", ".jpg", ".jpeg", ".xlsx", ".xls", ".docx", ".csv"]);
 
@@ -31,10 +30,11 @@ export async function POST(req: NextRequest) {
   const err = validateUploadFile(file);
   if (err) return NextResponse.json({ status: 400, message: err }, { status: 400 });
 
-  await fs.mkdir(BANK_DIR, { recursive: true });
+  const bankDir = getBankUploadDir();
+  await fs.mkdir(bankDir, { recursive: true });
   const safeName = `${Date.now()}_${sanitizeFilename(file.name)}`;
   const buffer = Buffer.from(await file.arrayBuffer());
-  await fs.writeFile(path.join(BANK_DIR, safeName), buffer);
+  await fs.writeFile(path.join(bankDir, safeName), buffer);
 
   return NextResponse.json({ status: 201, message: "File uploaded", filename: safeName }, { status: 201 });
 }

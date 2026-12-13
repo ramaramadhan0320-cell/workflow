@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import fs from "fs/promises";
-import path from "path";
 import { getAuthFromRequest } from "@/lib/request-auth";
+import { getBankUploadDir } from "@/lib/files";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { UploadBankFileClient } from "./upload-client";
@@ -10,8 +10,7 @@ export default async function BankFilePage() {
   const auth = await getAuthFromRequest();
   if (!auth) redirect("/login");
 
-  const dir = path.join(process.cwd(), "uploads", "bank-files");
-  const files = await fs.readdir(dir).catch(() => []);
+  const files = await fs.readdir(getBankUploadDir()).catch(() => []);
 
   return (
     <AppShell username={auth.username} role={auth.role} title="Document Vault" subtitle={`${files.length} files`}>
