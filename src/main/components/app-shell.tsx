@@ -53,7 +53,7 @@ export function AppShell({
       </div>
 
       <div className="flex-1 overflow-y-auto px-3 py-3">
-        <SidebarNav onNavigate={() => setMobileOpen(false)} />
+        <SidebarNav role={role} onNavigate={() => setMobileOpen(false)} />
       </div>
 
       <div className="border-t border-slate-800 p-3">

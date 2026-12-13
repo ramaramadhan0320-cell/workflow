@@ -35,19 +35,19 @@ const NAV_GROUPS = [
   {
     label: "Finance & HR",
     items: [
-      { href: "/payment", label: "Payroll & Slip", icon: CreditCard },
-      { href: "/payment-management", label: "Payment Mgmt", icon: ShieldCheck },
-      { href: "/report", label: "Financial Report", icon: FileBarChart },
+      { href: "/payment", label: "Payroll & Slip", icon: CreditCard, adminOnly: false },
+      { href: "/payment-management", label: "Payment Mgmt", icon: ShieldCheck, adminOnly: true },
+      { href: "/report", label: "Financial Report", icon: FileBarChart, adminOnly: false },
     ],
   },
   {
     label: "Organization",
     items: [
-      { href: "/announcement", label: "Announcements", icon: Megaphone },
-      { href: "/bank-file", label: "Document Vault", icon: FolderOpen },
-      { href: "/roles", label: "Users & Roles", icon: Users },
-      { href: "/modules", label: "Modular Apps", icon: Blocks },
-      { href: "/profile", label: "My Profile", icon: UserCircle },
+      { href: "/announcement", label: "Announcements", icon: Megaphone, adminOnly: false },
+      { href: "/bank-file", label: "Document Vault", icon: FolderOpen, adminOnly: false },
+      { href: "/roles", label: "Users & Roles", icon: Users, adminOnly: true },
+      { href: "/modules", label: "Modular Apps", icon: Blocks, adminOnly: true },
+      { href: "/profile", label: "My Profile", icon: UserCircle, adminOnly: false },
     ],
   },
 ];
@@ -58,8 +58,9 @@ interface CustomMod {
   slug: string;
 }
 
-export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+export function SidebarNav({ role, onNavigate }: { role: string; onNavigate?: () => void }) {
   const pathname = usePathname();
+  const isAdmin = role.toLowerCase() === "admin";
   const [customMods, setCustomMods] = useState<CustomMod[]>([]);
 
   useEffect(() => {
@@ -85,7 +86,9 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             {group.label}
           </p>
-          {group.items.map(({ href, label, icon: Icon }) => {
+          {group.items
+            .filter((item) => !("adminOnly" in item && item.adminOnly && !isAdmin))
+            .map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
               <Link
