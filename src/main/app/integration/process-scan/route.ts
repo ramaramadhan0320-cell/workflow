@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-IoT-Key",
 };
 
 export async function OPTIONS() {
@@ -12,6 +12,14 @@ export async function OPTIONS() {
 }
 
 export async function POST(req: NextRequest) {
+  const requiredKey = process.env.IOT_API_KEY;
+  if (requiredKey && req.headers.get("x-iot-key") !== requiredKey) {
+    return NextResponse.json(
+      { status: 401, message: "Invalid IoT device key" },
+      { status: 401, headers: CORS_HEADERS }
+    );
+  }
+
   const body = await req.json().catch(() => ({}));
   const qrContent = String(body.qr_content || body.qr || body.data || "").trim();
   const deviceId = String(body.device_id || "webcam");
@@ -26,7 +34,7 @@ export async function POST(req: NextRequest) {
   const user = await prisma.user.findFirst({
     where: {
       deleted_at: null,
-      OR: [{ secret_key: qrContent }, { username: qrContent }],
+      secret_key: qrContent,
     },
   });
 
