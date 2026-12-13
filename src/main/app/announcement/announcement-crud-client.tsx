@@ -48,7 +48,7 @@ export function AnnouncementCrudClient({
   }
 
   async function handleApprove(id: number) {
-    await fetch(`/announcement/approve/${id}`);
+    await fetch(`/announcement/approve/${id}`, { method: "POST" });
     router.refresh();
   }
 
