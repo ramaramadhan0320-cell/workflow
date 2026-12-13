@@ -20,11 +20,13 @@ export function TaskCrudClient({ initialTasks }: { initialTasks: TaskRow[] }) {
   const router = useRouter();
   const [taskName, setTaskName] = useState("");
   const [consumer, setConsumer] = useState("");
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
     if (!taskName.trim()) return;
+    setError("");
     setBusy(true);
     try {
       const res = await fetch("/task/store", {
@@ -32,33 +34,49 @@ export function TaskCrudClient({ initialTasks }: { initialTasks: TaskRow[] }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ task_name: taskName, consumer }),
       });
-      if (res.ok) {
-        setTaskName("");
-        setConsumer("");
-        router.refresh();
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.message || "Gagal membuat task");
+        return;
       }
+      setTaskName("");
+      setConsumer("");
+      router.refresh();
     } finally {
       setBusy(false);
     }
   }
 
   async function handleToggleStatus(t: TaskRow) {
+    setError("");
     const next = t.status === "completed" ? "pending" : "completed";
-    await fetch("/task/update-status", {
+    const res = await fetch("/task/update-status", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: t.id, status: next }),
     });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.message || "Gagal mengubah status task");
+      return;
+    }
     router.refresh();
   }
 
   async function handleDelete(id: number) {
-    await fetch(`/task/delete/${id}`, { method: "DELETE" });
+    setError("");
+    const res = await fetch(`/task/delete/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.message || "Gagal menghapus task");
+      return;
+    }
     router.refresh();
   }
 
   return (
     <div className="space-y-6">
+      {error && <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <Card className="border-slate-200">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Tambah Task Baru</CardTitle>

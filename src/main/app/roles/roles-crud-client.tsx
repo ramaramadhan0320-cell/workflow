@@ -49,17 +49,29 @@ export function RolesCrudClient({ initialUsers }: { initialUsers: UserRow[] }) {
   }
 
   async function handleToggleRole(u: UserRow) {
+    setError("");
     const nextRole = u.role === "admin" ? "user" : "admin";
-    await fetch("/roles/update", {
+    const res = await fetch("/roles/update", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: u.id, role: nextRole }),
     });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.message || "Gagal mengubah role");
+      return;
+    }
     router.refresh();
   }
 
   async function handleDelete(id: number) {
-    await fetch(`/roles/delete/${id}`, { method: "DELETE" });
+    setError("");
+    const res = await fetch(`/roles/delete/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.message || "Gagal menghapus user");
+      return;
+    }
     router.refresh();
   }
 

@@ -20,11 +20,13 @@ export function ReportCrudClient({ initialReports }: { initialReports: ReportRow
   const [nama, setNama] = useState("");
   const [tipe, setTipe] = useState("pengeluaran");
   const [nominal, setNominal] = useState("");
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
     if (!nama.trim() || !Number(nominal)) return;
+    setError("");
     setBusy(true);
     try {
       const amount = Number(nominal);
@@ -38,23 +40,33 @@ export function ReportCrudClient({ initialReports }: { initialReports: ReportRow
           harga_masuk: tipe === "pemasukan" ? amount : 0,
         }),
       });
-      if (res.ok) {
-        setNama("");
-        setNominal("");
-        router.refresh();
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.message || "Gagal menyimpan transaksi");
+        return;
       }
+      setNama("");
+      setNominal("");
+      router.refresh();
     } finally {
       setBusy(false);
     }
   }
 
   async function handleDelete(id: number) {
-    await fetch(`/report/delete-transaction/${id}`, { method: "POST" });
+    setError("");
+    const res = await fetch(`/report/delete-transaction/${id}`, { method: "POST" });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.message || "Gagal menghapus transaksi");
+      return;
+    }
     router.refresh();
   }
 
   return (
     <div className="space-y-6">
+      {error && <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <Card className="border-slate-200">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Catat Transaksi Baru</CardTitle>
