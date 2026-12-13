@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { calculateNetSalary } from "@/lib/salary";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SendSlipClient } from "./send-slip-client";
 
 export default async function PaymentPage() {
   const auth = await getAuthFromRequest();
@@ -23,8 +24,10 @@ export default async function PaymentPage() {
   );
 
   return (
-    <AppShell username={auth.username} role={auth.role} title="Payment & Slip Gaji">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <AppShell username={auth.username} role={auth.role} title="Payroll & Slip Gaji">
+      <div className="space-y-6">
+        <SendSlipClient />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Gaji Pokok</CardTitle></CardHeader>
           <CardContent><p className="text-2xl font-bold">Rp {summary.base.toLocaleString("id-ID")}</p></CardContent>
@@ -41,6 +44,7 @@ export default async function PaymentPage() {
           <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Gaji Bersih</CardTitle></CardHeader>
           <CardContent><p className="text-2xl font-bold">Rp {summary.net.toLocaleString("id-ID")}</p></CardContent>
         </Card>
+        </div>
       </div>
     </AppShell>
   );

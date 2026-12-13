@@ -4,6 +4,7 @@ import path from "path";
 import { getAuthFromRequest } from "@/lib/request-auth";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { UploadBankFileClient } from "./upload-client";
 
 export default async function BankFilePage() {
   const auth = await getAuthFromRequest();
@@ -13,8 +14,10 @@ export default async function BankFilePage() {
   const files = await fs.readdir(dir).catch(() => []);
 
   return (
-    <AppShell username={auth.username} role={auth.role} title="Bank File">
-      <Card>
+    <AppShell username={auth.username} role={auth.role} title="Document Vault" subtitle={`${files.length} files`}>
+      <div className="space-y-6">
+        <UploadBankFileClient />
+        <Card className="border-slate-200">
         <CardHeader>
           <CardTitle>Daftar File ({files.length})</CardTitle>
         </CardHeader>
@@ -25,6 +28,7 @@ export default async function BankFilePage() {
           {files.length === 0 && <p className="py-4 text-muted-foreground">Belum ada file di Bank File.</p>}
         </CardContent>
       </Card>
+      </div>
     </AppShell>
   );
 }
