@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AbsenActionClient } from "./absen-action-client";
 
 export default async function AbsensiPage() {
   const auth = await getAuthFromRequest();
@@ -15,7 +16,9 @@ export default async function AbsensiPage() {
 
   return (
     <AppShell username={auth.username} role={auth.role} title="Attendance" subtitle={`${records.length} logs`}>
-      <Card className="border-slate-200">
+      <div className="space-y-6">
+        <AbsenActionClient />
+        <Card className="border-slate-200">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Riwayat Kehadiran</CardTitle>
         </CardHeader>
@@ -43,6 +46,7 @@ export default async function AbsensiPage() {
           </table>
         </CardContent>
       </Card>
+      </div>
     </AppShell>
   );
 }

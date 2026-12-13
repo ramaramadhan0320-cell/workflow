@@ -3,6 +3,7 @@ import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AddIotDeviceClient } from "./add-device-client";
 
 export default async function IntegrationPage() {
   const auth = await getAuthFromRequest();
@@ -15,7 +16,9 @@ export default async function IntegrationPage() {
 
   return (
     <AppShell username={auth.username} role={auth.role} title="IoT Scanner Integration">
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="space-y-6">
+        <AddIotDeviceClient />
+        <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>IoT Devices ({devices.length})</CardTitle>
@@ -47,6 +50,7 @@ export default async function IntegrationPage() {
             {logs.length === 0 && <p className="py-4 text-muted-foreground">Belum ada log scan.</p>}
           </CardContent>
         </Card>
+        </div>
       </div>
     </AppShell>
   );
