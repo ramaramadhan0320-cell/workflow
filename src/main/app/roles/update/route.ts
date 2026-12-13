@@ -11,6 +11,12 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
   const id = Number(body.id);
   if (!id) return NextResponse.json({ status: 400, message: "User id wajib" }, { status: 400 });
+  if (id === Number(auth.sub) && body.role && String(body.role).toLowerCase() !== "admin") {
+    return NextResponse.json(
+      { status: 400, message: "Tidak bisa menurunkan role akun sendiri" },
+      { status: 400 }
+    );
+  }
 
   const updated = await prisma.user.update({
     where: { id },

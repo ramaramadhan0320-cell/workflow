@@ -11,6 +11,12 @@ export async function DELETE(
   if (!isAdmin(auth)) return NextResponse.json({ status: 403, message: "Forbidden" }, { status: 403 });
 
   const { id } = await params;
+  if (Number(id) === Number(auth.sub)) {
+    return NextResponse.json(
+      { status: 400, message: "Tidak bisa menghapus akun sendiri" },
+      { status: 400 }
+    );
+  }
   await prisma.user.update({
     where: { id: Number(id) },
     data: { deleted_at: new Date() },
