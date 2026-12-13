@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthFromRequest } from "@/lib/request-auth";
+import { handlePrismaError } from "@/lib/prisma-error";
 
 export async function DELETE(
   req: NextRequest,
@@ -10,6 +11,10 @@ export async function DELETE(
   if (!auth) return NextResponse.json({ status: 401, message: "Unauthorized" }, { status: 401 });
 
   const { id } = await params;
-  await prisma.task.delete({ where: { id: Number(id) } });
-  return NextResponse.json({ status: 200, message: "Task deleted" });
+  try {
+    await prisma.task.delete({ where: { id: Number(id) } });
+    return NextResponse.json({ status: 200, message: "Task deleted" });
+  } catch (err) {
+    return handlePrismaError(err);
+  }
 }
