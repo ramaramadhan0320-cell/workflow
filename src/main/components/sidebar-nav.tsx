@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -14,6 +15,8 @@ import {
   Cpu,
   Users,
   UserCircle,
+  Blocks,
+  Globe,
 } from "lucide-react";
 
 const NAV_GROUPS = [
@@ -43,13 +46,37 @@ const NAV_GROUPS = [
       { href: "/announcement", label: "Announcements", icon: Megaphone },
       { href: "/bank-file", label: "Document Vault", icon: FolderOpen },
       { href: "/roles", label: "Users & Roles", icon: Users },
+      { href: "/modules", label: "Modular Apps", icon: Blocks },
       { href: "/profile", label: "My Profile", icon: UserCircle },
     ],
   },
 ];
 
+interface CustomMod {
+  id: number;
+  name: string;
+  slug: string;
+}
+
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const [customMods, setCustomMods] = useState<CustomMod[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const res = await fetch("/api/modules").catch(() => null);
+      if (!res || !res.ok) return;
+      const json = await res.json().catch(() => ({}));
+      if (active && Array.isArray(json.data)) setCustomMods(json.data);
+    }
+    load();
+    window.addEventListener("modules-updated", load);
+    return () => {
+      active = false;
+      window.removeEventListener("modules-updated", load);
+    };
+  }, []);
 
   return (
     <nav className="flex-1 space-y-5 overflow-y-auto py-2">
@@ -78,6 +105,33 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           })}
         </div>
       ))}
+
+      {customMods.length > 0 && (
+        <div className="space-y-1">
+          <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Custom Modules
+          </p>
+          {customMods.map((m) => {
+            const href = `/m/${m.slug}`;
+            const active = pathname === href;
+            return (
+              <Link
+                key={m.id}
+                href={href}
+                onClick={onNavigate}
+                className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-slate-800 text-white shadow-xs"
+                    : "text-slate-300 hover:bg-slate-900 hover:text-white"
+                }`}
+              >
+                <Globe className={`h-4 w-4 ${active ? "text-blue-400" : "text-slate-400"}`} />
+                <span className="truncate">{m.name}</span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </nav>
   );
 }
