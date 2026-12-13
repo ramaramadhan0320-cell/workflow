@@ -65,6 +65,7 @@ model Kehadiran {
   status     String    @db.VarChar(50)
   created_at DateTime? @default(now())
 
+  @@unique([user_id, tanggal])
   @@map("kehadiran")
 }
 

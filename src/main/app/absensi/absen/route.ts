@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthFromRequest } from "@/lib/request-auth";
+import { getJakartaDate } from "@/lib/date";
 
 export async function POST(req: NextRequest) {
   const auth = await getAuthFromRequest(req);
@@ -8,20 +9,14 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}));
   const status = String(body.status || "hadir");
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const today = getJakartaDate();
+  const userId = Number(auth.sub);
 
-  const existing = await prisma.kehadiran.findFirst({
-    where: { user_id: Number(auth.sub), tanggal: today },
+  const record = await prisma.kehadiran.upsert({
+    where: { user_id_tanggal: { user_id: userId, tanggal: today } },
+    update: {},
+    create: { user_id: userId, tanggal: today, status },
   });
 
-  if (existing) {
-    return NextResponse.json({ status: 200, message: "Sudah absen hari ini", data: existing });
-  }
-
-  const created = await prisma.kehadiran.create({
-    data: { user_id: Number(auth.sub), tanggal: today, status },
-  });
-
-  return NextResponse.json({ status: 201, message: "Absensi berhasil", data: created }, { status: 201 });
+  return NextResponse.json({ status: 200, message: "Absensi berhasil", data: record });
 }
