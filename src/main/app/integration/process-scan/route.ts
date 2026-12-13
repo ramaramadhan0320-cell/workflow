@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getJakartaDate } from "@/lib/date";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -46,9 +47,9 @@ export async function POST(req: NextRequest) {
   }
 
   const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = getJakartaDate(now);
 
-  const [iotLog] = await Promise.all([
+  const [iotLog] = await prisma.$transaction([
     prisma.iotAttendance.create({
       data: {
         user_id: user.id,
@@ -68,11 +69,11 @@ export async function POST(req: NextRequest) {
         device_id: deviceId,
       },
     }),
-    prisma.kehadiran.findFirst({ where: { user_id: user.id, tanggal: today } }).then((existing) =>
-      existing
-        ? existing
-        : prisma.kehadiran.create({ data: { user_id: user.id, tanggal: today, status: "hadir" } })
-    ),
+    prisma.kehadiran.upsert({
+      where: { user_id_tanggal: { user_id: user.id, tanggal: today } },
+      update: {},
+      create: { user_id: user.id, tanggal: today, status: "hadir" },
+    }),
   ]);
 
   return NextResponse.json(
