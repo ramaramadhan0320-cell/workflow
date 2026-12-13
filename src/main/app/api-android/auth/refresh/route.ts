@@ -7,9 +7,9 @@ export async function POST(req: NextRequest) {
   const rawToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
 
   const payload = rawToken ? await verifyToken(rawToken) : null;
-  if (!payload) {
+  if (!payload || payload.type !== "refresh") {
     return NextResponse.json(
-      { status: 401, message: "Invalid refresh request" },
+      { status: 401, message: "Invalid refresh token" },
       { status: 401 }
     );
   }
