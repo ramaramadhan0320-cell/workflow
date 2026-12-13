@@ -1,9 +1,17 @@
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "workflow-next-jwt-secret-change-in-production-32chars"
-);
+function getJwtSecret(): Uint8Array {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("JWT_SECRET must be set (min 32 chars) in production");
+    }
+    return new TextEncoder().encode("dev-only-jwt-secret-must-be-at-least-32-chars!!");
+  }
+  return new TextEncoder().encode(secret);
+}
+const JWT_SECRET = getJwtSecret();
 const JWT_ISSUER = process.env.JWT_ISSUER || "ci4-dashboard";
 const JWT_AUDIENCE = process.env.JWT_AUDIENCE || "ci4-dashboard-api";
 export const JWT_TTL = Number(process.env.JWT_TTL || 3600);
