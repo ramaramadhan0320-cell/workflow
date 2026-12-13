@@ -1,0 +1,111 @@
+"use client";
+
+import { useState, FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+export function ProfileFormClient({
+  initial,
+}: {
+  initial: { email: string; alamat: string; bank_tujuan: string; nomor_rekening: string };
+}) {
+  const router = useRouter();
+  const [email, setEmail] = useState(initial.email);
+  const [alamat, setAlamat] = useState(initial.alamat);
+  const [bank, setBank] = useState(initial.bank_tujuan);
+  const [rekening, setRekening] = useState(initial.nomor_rekening);
+  const [profileMsg, setProfileMsg] = useState("");
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [pwMsg, setPwMsg] = useState("");
+
+  async function handleProfile(e: FormEvent) {
+    e.preventDefault();
+    setProfileMsg("");
+    const res = await fetch("/profile/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, alamat, bank_tujuan: bank, nomor_rekening: rekening }),
+    });
+    setProfileMsg(res.ok ? "Profil berhasil disimpan" : "Gagal menyimpan profil");
+    if (res.ok) router.refresh();
+  }
+
+  async function handlePassword(e: FormEvent) {
+    e.preventDefault();
+    setPwMsg("");
+    const res = await fetch("/profile/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+    });
+    const data = await res.json();
+    setPwMsg(data.message || (res.ok ? "Password diubah" : "Gagal mengubah password"));
+    if (res.ok) {
+      setCurrentPassword("");
+      setNewPassword("");
+    }
+  }
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-2">
+      <Card className="border-slate-200">
+        <CardHeader className="border-b bg-slate-50/60 py-3.5">
+          <CardTitle className="text-sm font-semibold">Edit Profil</CardTitle>
+        </CardHeader>
+        <CardContent className="pt-4">
+          <form onSubmit={handleProfile} className="space-y-3">
+            <div className="space-y-1">
+              <Label>Email</Label>
+              <Input value={email} onChange={(e) => setEmail(e.target.value)} />
+            </div>
+            <div className="space-y-1">
+              <Label>Alamat</Label>
+              <Input value={alamat} onChange={(e) => setAlamat(e.target.value)} />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1">
+                <Label>Bank Tujuan</Label>
+                <Input value={bank} onChange={(e) => setBank(e.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <Label>Nomor Rekening</Label>
+                <Input value={rekening} onChange={(e) => setRekening(e.target.value)} />
+              </div>
+            </div>
+            <div className="flex items-center gap-3 pt-1">
+              <Button type="submit">Simpan Profil</Button>
+              {profileMsg && <span className="text-xs text-slate-600">{profileMsg}</span>}
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+
+      <Card className="border-slate-200">
+        <CardHeader className="border-b bg-slate-50/60 py-3.5">
+          <CardTitle className="text-sm font-semibold">Ganti Password</CardTitle>
+        </CardHeader>
+        <CardContent className="pt-4">
+          <form onSubmit={handlePassword} className="space-y-3">
+            <div className="space-y-1">
+              <Label>Password Lama</Label>
+              <Input type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
+            </div>
+            <div className="space-y-1">
+              <Label>Password Baru (min 6 karakter)</Label>
+              <Input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+            </div>
+            <div className="flex items-center gap-3 pt-1">
+              <Button type="submit" variant="outline">Update Password</Button>
+              {pwMsg && <span className="text-xs text-slate-600">{pwMsg}</span>}
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
