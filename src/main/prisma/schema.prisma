@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  Int       @id @default(autoincrement())
+  username            String    @unique @db.VarChar(100)
+  password            String    @db.VarChar(255)
+  profile             String?   @db.VarChar(255)
+  alamat              String?   @db.Text
+  tempat_lahir        String?   @db.VarChar(100)
+  tanggal_lahir       DateTime? @db.Date
+  pendidikan_terakhir String?   @db.VarChar(100)
+  tahun_mulai_bekerja String?   @db.VarChar(10)
+  email               String?   @unique @db.VarChar(150)
+  gaji_total          Decimal?  @db.Decimal(15, 2)
+  bank_tujuan         String?   @db.VarChar(100)
+  nomor_rekening      String?   @db.VarChar(100)
+  role                String?   @default("user") @db.VarChar(50)
+  secret_key          String?   @db.VarChar(64)
+  can_announce        Boolean   @default(false)
+  deleted_at          DateTime?
+
+  @@map("users")
+}

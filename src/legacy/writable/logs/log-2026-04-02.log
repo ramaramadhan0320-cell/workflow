@@ -1,0 +1,133 @@
+CRITICAL - 2026-04-02 16:15:58 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:16:05 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:16:05 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:16:06 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:16:07 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:16:07 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:16:08 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:16:10 --> ErrorException: Undefined variable $totalUsers
+[Method: GET, Route: report]
+in APPPATH\Controllers\Report.php on line 181.
+ 1 APPPATH\Controllers\Report.php(181): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 3 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:17:09 --> ErrorException: Undefined array key "attendance_count"
+[Method: GET, Route: report]
+in APPPATH\Views\report.php on line 411.
+ 1 APPPATH\Views\report.php(411): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\report.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Report.php(198): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:17:11 --> ErrorException: Undefined array key "attendance_count"
+[Method: GET, Route: report]
+in APPPATH\Views\report.php on line 411.
+ 1 APPPATH\Views\report.php(411): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\report.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Report.php(198): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-02 16:17:14 --> ErrorException: Undefined array key "attendance_count"
+[Method: GET, Route: report]
+in APPPATH\Views\report.php on line 411.
+ 1 APPPATH\Views\report.php(411): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\report.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Report.php(198): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Report->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')

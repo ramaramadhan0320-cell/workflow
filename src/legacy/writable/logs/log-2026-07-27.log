@@ -1,0 +1,123 @@
+CRITICAL - 2026-07-27 12:02:35 --> ParseError: syntax error, unexpected token "private"
+[Method: CLI, Route: routes]
+in APPPATH\Controllers\ApiAndroid\Task.php on line 163.
+ 1 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 3 SYSTEMPATH\Router\Router.php(792): class_exists()
+ 4 SYSTEMPATH\Router\Router.php(230): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\Commands\Utilities\Routes\FilterFinder.php(41): CodeIgniter\Router\Router->handle()
+ 6 SYSTEMPATH\Commands\Utilities\Routes\FilterFinder.php(57): CodeIgniter\Commands\Utilities\Routes\FilterFinder->getRouteFilters()
+ 7 SYSTEMPATH\Commands\Utilities\Routes\FilterCollector.php(78): CodeIgniter\Commands\Utilities\Routes\FilterFinder->find()
+ 8 SYSTEMPATH\Commands\Utilities\Routes.php(110): CodeIgniter\Commands\Utilities\Routes\FilterCollector->get()
+ 9 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Utilities\Routes->run()
+10 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run()
+11 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+12 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand()
+13 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark()
+CRITICAL - 2026-07-27 12:02:51 --> ParseError: syntax error, unexpected token "private"
+[Method: CLI, Route: routes]
+in APPPATH\Controllers\ApiAndroid\Task.php on line 163.
+ 1 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 3 SYSTEMPATH\Router\Router.php(792): class_exists()
+ 4 SYSTEMPATH\Router\Router.php(230): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\Commands\Utilities\Routes\FilterFinder.php(41): CodeIgniter\Router\Router->handle()
+ 6 SYSTEMPATH\Commands\Utilities\Routes\FilterFinder.php(57): CodeIgniter\Commands\Utilities\Routes\FilterFinder->getRouteFilters()
+ 7 SYSTEMPATH\Commands\Utilities\Routes\FilterCollector.php(78): CodeIgniter\Commands\Utilities\Routes\FilterFinder->find()
+ 8 SYSTEMPATH\Commands\Utilities\Routes.php(110): CodeIgniter\Commands\Utilities\Routes\FilterCollector->get()
+ 9 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Utilities\Routes->run()
+10 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run()
+11 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+12 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand()
+13 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark()
+CRITICAL - 2026-07-27 13:31:53 --> Error: Class "CodeIgniter\Filters\Throttler" not found
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\sector\\src\\src\\public\\index.php')
+CRITICAL - 2026-07-27 13:31:54 --> Error: Class "CodeIgniter\Filters\Throttler" not found
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\sector\\src\\src\\public\\index.php')
+CRITICAL - 2026-07-27 13:32:16 --> Error: Class "CodeIgniter\Filters\Throttler" not found
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\sector\\src\\src\\public\\index.php')
+CRITICAL - 2026-07-27 13:32:17 --> Error: Class "CodeIgniter\Filters\Throttler" not found
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\sector\\src\\src\\public\\index.php')
+CRITICAL - 2026-07-27 13:32:54 --> Error: Class "CodeIgniter\Filters\Throttler" not found
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\sector\\src\\src\\public\\index.php')
+CRITICAL - 2026-07-27 13:32:56 --> Error: Class "CodeIgniter\Filters\Throttler" not found
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\sector\\src\\src\\public\\index.php')
+ERROR - 2026-07-27 22:35:33 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:35:33 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:35:33 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:35:33 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:35:33 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:38:08 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:38:08 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:38:08 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:38:08 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:38:08 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:47:41 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:47:41 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:47:41 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:47:41 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:47:41 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:47:59 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:48:05 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:48:17 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:48:17 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:48:17 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:48:17 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:48:17 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 22:49:02 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 23:02:53 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function
+ERROR - 2026-07-27 23:06:16 --> Nextcloud cURL Error: URL rejected: Malformed input to a URL function

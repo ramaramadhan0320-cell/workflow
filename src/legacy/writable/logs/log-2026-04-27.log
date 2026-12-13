@@ -1,0 +1,1348 @@
+CRITICAL - 2026-04-27 00:40:50 --> ParseError: syntax error, unexpected token "public"
+[Method: GET, Route: api-android/payment/history]
+in APPPATH\Controllers\ApiAndroid\Payment.php on line 93.
+ 1 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 3 SYSTEMPATH\Router\Router.php(792): class_exists()
+ 4 SYSTEMPATH\Router\Router.php(230): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(829): CodeIgniter\Router\Router->handle()
+ 6 SYSTEMPATH\CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt()
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-27 00:41:14 --> ParseError: syntax error, unexpected token "public"
+[Method: GET, Route: api-android/payment/history]
+in APPPATH\Controllers\ApiAndroid\Payment.php on line 93.
+ 1 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 3 SYSTEMPATH\Router\Router.php(792): class_exists()
+ 4 SYSTEMPATH\Router\Router.php(230): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(829): CodeIgniter\Router\Router->handle()
+ 6 SYSTEMPATH\CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt()
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-27 00:43:28 --> ParseError: syntax error, unexpected token "public"
+[Method: GET, Route: api-android/payment/history]
+in APPPATH\Controllers\ApiAndroid\Payment.php on line 93.
+ 1 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 3 SYSTEMPATH\Router\Router.php(792): class_exists()
+ 4 SYSTEMPATH\Router\Router.php(230): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(829): CodeIgniter\Router\Router->handle()
+ 6 SYSTEMPATH\CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt()
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-04-27 00:43:30 --> ParseError: syntax error, unexpected token "public"
+[Method: GET, Route: api-android/payment/history]
+in APPPATH\Controllers\ApiAndroid\Payment.php on line 93.
+ 1 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass()
+ 3 SYSTEMPATH\Router\Router.php(792): class_exists()
+ 4 SYSTEMPATH\Router\Router.php(230): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(829): CodeIgniter\Router\Router->handle()
+ 6 SYSTEMPATH\CodeIgniter.php(441): CodeIgniter\CodeIgniter->tryToRouteIt()
+ 7 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 10:05:51 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(614): CodeIgniter\Model->doFind()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(614): CodeIgniter\Model->doFind()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 10:05:51 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: api-android/dashboard/summary]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(614): CodeIgniter\Model->doFind()
+ 5 APPPATH\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 10:06:50 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(614): CodeIgniter\Model->doFind()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(614): CodeIgniter\Model->doFind()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 10:06:50 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: api-android/dashboard/summary]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(614): CodeIgniter\Model->doFind()
+ 5 APPPATH\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 10:07:01 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(614): CodeIgniter\Model->doFind()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(614): CodeIgniter\Model->doFind()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 10:07:01 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: api-android/dashboard/summary]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(193): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(614): CodeIgniter\Model->doFind()
+ 5 APPPATH\Controllers\ApiAndroid\Dashboard.php(21): CodeIgniter\BaseModel->find()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Dashboard->summary()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 10:07:39 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 10:07:39 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 10:07:49 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 10:07:49 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 10:08:00 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 10:08:00 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 10:08:12 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 10:08:12 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 14:10:42 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 14:10:42 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 14:15:22 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 14:15:22 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 14:36:45 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 14:36:45 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 14:37:05 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 14:37:05 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:24:08 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:24:08 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:25:36 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:25:36 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:33:39 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:33:39 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:35:06 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:35:06 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:35:17 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:35:17 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:35:28 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:35:28 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:38:18 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:38:18 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:38:34 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:38:34 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:39:12 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:39:12 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:39:27 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:39:27 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:39:38 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:39:38 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:39:48 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:39:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:39:59 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:39:59 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 15:40:11 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-04-27 15:40:11 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: api-android/auth/login]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\ApiAndroid\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Auth->login()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 17:09:37 --> Unknown column 'tanggal' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query()
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query()
+ 5 APPPATH\Controllers\ApiAndroid\Report.php(206): CodeIgniter\Database\BaseBuilder->update()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Report->updateModalAwal()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 17:09:43 --> Unknown column 'tanggal' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query()
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query()
+ 5 APPPATH\Controllers\ApiAndroid\Report.php(206): CodeIgniter\Database\BaseBuilder->update()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Report->updateModalAwal()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-04-27 17:10:08 --> Unknown column 'tanggal' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query()
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query()
+ 5 APPPATH\Controllers\ApiAndroid\Report.php(206): CodeIgniter\Database\BaseBuilder->update()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\ApiAndroid\Report->updateModalAwal()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')

@@ -1,0 +1,6 @@
+[2026-08-10 13:51:27] ACTION: LOGIN_FAILED | USER_ID: GUEST | IP: 192.168.2.13 | DETAILS: {"username":"test"} | UA: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.22621.169
+[2026-08-10 13:52:37] ACTION: LOGIN_SUCCESS | USER_ID: 1 | IP: 192.168.100.185 | DETAILS: {"username":"admin"} | UA: Dart/3.11 (dart:io)
+[2026-08-10 14:36:07] ACTION: LOGIN_FAILED | USER_ID: GUEST | IP: 192.168.2.13 | DETAILS: {"username":"admin"} | UA: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.22621.169
+[2026-08-10 14:40:06] ACTION: LOGIN_SUCCESS | USER_ID: 1 | IP: 192.168.100.185 | DETAILS: {"username":"admin"} | UA: Dart/3.11 (dart:io)
+[2026-08-10 16:32:02] ACTION: LOGIN_SUCCESS | USER_ID: 1 | IP: 192.168.5.139 | DETAILS: {"username":"admin"} | UA: Dart/3.11 (dart:io)
+[2026-08-10 17:26:18] ACTION: LOGIN_SUCCESS | USER_ID: 4 | IP: 192.168.5.139 | DETAILS: {"username":"masterraden"} | UA: Dart/3.11 (dart:io)

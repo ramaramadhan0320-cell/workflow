@@ -1,0 +1,907 @@
+ERROR - 2026-03-20 00:43:38 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\Auth.php(24): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\Auth->process()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\app\Controllers\Auth.php(24): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\Auth->process()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-03-20 00:43:38 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: login/process]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\Auth.php(24): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Auth->process()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 01:30:04 --> ErrorException: Undefined variable $t
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 73.
+ 1 APPPATH\Views\dashboard.php(73): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(18): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 01:30:25 --> ErrorException: Undefined variable $t
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 73.
+ 1 APPPATH\Views\dashboard.php(73): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(18): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 01:33:44 --> ErrorException: Undefined variable $t
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 73.
+ 1 APPPATH\Views\dashboard.php(73): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(18): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 01:35:28 --> ParseError: syntax error, unexpected end of file
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 145.
+ 1 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Dashboard.php(18): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->index()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 02:02:53 --> ErrorException: Undefined variable $statusClass
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 114.
+ 1 APPPATH\Views\dashboard.php(114): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(18): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:04:34 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 114.
+ 1 APPPATH\Views\detail.php(114): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:04:38 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 114.
+ 1 APPPATH\Views\detail.php(114): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:06:12 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 126.
+ 1 APPPATH\Views\detail.php(126): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:07:18 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 107.
+ 1 APPPATH\Views\detail.php(107): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:09:26 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 74.
+ 1 APPPATH\Views\detail.php(74): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:15:43 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:18:15 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:18:16 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:18:19 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:18:20 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:19:57 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:20:09 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:20:31 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:23:53 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:24:50 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:26:23 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:29:17 --> ArgumentCountError: Too few arguments to function App\Controllers\Dashboard::detail(), 0 passed in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php on line 951 and exactly 1 expected
+[Method: GET, Route: task/1]
+in APPPATH\Controllers\Dashboard.php on line 20.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:29:39 --> ArgumentCountError: Too few arguments to function App\Controllers\Dashboard::detail(), 0 passed in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php on line 951 and exactly 1 expected
+[Method: GET, Route: task/1]
+in APPPATH\Controllers\Dashboard.php on line 20.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:29:41 --> ArgumentCountError: Too few arguments to function App\Controllers\Dashboard::detail(), 0 passed in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php on line 951 and exactly 1 expected
+[Method: GET, Route: task/1]
+in APPPATH\Controllers\Dashboard.php on line 20.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:29:53 --> ArgumentCountError: Too few arguments to function App\Controllers\Dashboard::detail(), 0 passed in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php on line 951 and exactly 1 expected
+[Method: GET, Route: task/1]
+in APPPATH\Controllers\Dashboard.php on line 20.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:30:05 --> ArgumentCountError: Too few arguments to function App\Controllers\Dashboard::detail(), 0 passed in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php on line 951 and exactly 1 expected
+[Method: GET, Route: task/1]
+in APPPATH\Controllers\Dashboard.php on line 20.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:30:38 --> ArgumentCountError: Too few arguments to function App\Controllers\Dashboard::detail(), 0 passed in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php on line 951 and exactly 1 expected
+[Method: GET, Route: task/1]
+in APPPATH\Controllers\Dashboard.php on line 20.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:36:06 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: task/1]
+in APPPATH\Views\detail.php on line 67.
+ 1 APPPATH\Views\detail.php(67): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Views\\detail.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH\Controllers\Dashboard.php(29): view()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:38:09 --> ArgumentCountError: Too few arguments to function App\Controllers\Dashboard::detail(), 0 passed in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\ci4-app\vendor\codeigniter4\framework\system\CodeIgniter.php on line 951 and exactly 1 expected
+[Method: GET, Route: task/1]
+in APPPATH\Controllers\Dashboard.php on line 20.
+ 1 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Dashboard->detail()
+ 2 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:40:40 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->detail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:40:47 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->detail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:50:32 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:50:36 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/2]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:50:39 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/3]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:50:41 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/4]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 03:52:59 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 04:09:14 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:08:19 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:08:41 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:09:09 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:20:24 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:47:23 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:47:44 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:47:46 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/2]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:47:48 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/4]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:47:51 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/10]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:47:53 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1111]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:53:53 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:55:46 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:55:50 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:55:54 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(14): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:56:27 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(15): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:56:52 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(15): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:57:29 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(15): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 06:58:06 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(15): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 07:01:23 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(15): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 07:05:36 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 07:05:54 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(15): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 07:06:47 --> CodeIgniter\HTTP\Exceptions\HTTPException: Failed to parse JSON string. Error: Syntax error
+[Method: POST, Route: api/login]
+in SYSTEMPATH\HTTP\IncomingRequest.php on line 406.
+ 1 SYSTEMPATH\HTTP\IncomingRequest.php(406): CodeIgniter\HTTP\Exceptions\HTTPException::forInvalidJSON()
+ 2 APPPATH\Controllers\Api\Auth.php(15): CodeIgniter\HTTP\IncomingRequest->getJSON()
+ 3 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Api\Auth->login()
+ 4 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 08:16:26 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 08:51:19 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1111]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 09:19:14 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/4]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 09:53:57 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 09:54:03 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "task_detail.php"
+[Method: GET, Route: task/1]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile()
+ 2 SYSTEMPATH\Common.php(1250): CodeIgniter\View\View->render()
+ 3 APPPATH\Controllers\Task.php(24): view()
+ 4 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Task->taskDetail()
+ 5 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 18:59:41 --> ErrorException: Maximum execution time of 30 seconds exceeded
+[Method: GET, Route: image/1774030827_Desktop_-_4.png]
+in APPPATH\Controllers\Task.php on line 126.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-03-20 19:47:04 --> CodeIgniter\Filters\Exceptions\FilterException: "auth" filter must have a matching alias defined.
+[Method: GET, Route: /]
+in SYSTEMPATH\Filters\Filters.php on line 590.
+ 1 SYSTEMPATH\Filters\Filters.php(590): CodeIgniter\Filters\Exceptions\FilterException::forNoAlias()
+ 2 SYSTEMPATH\Filters\Filters.php(641): CodeIgniter\Filters\Filters->enableFilter()
+ 3 SYSTEMPATH\CodeIgniter.php(453): CodeIgniter\Filters\Filters->enableFilters()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-20 19:48:12 --> ErrorException: Maximum execution time of 30 seconds exceeded
+[Method: GET, Route: image/1774035533_Gemini_Generated_Image_ujoqiwujoqiwujoq.png]
+in APPPATH\Controllers\Task.php on line 126.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()

@@ -124,3 +124,9 @@ _modules/*
 
 /results/
 /phpunit*.xml
+
+# Next.js (src/main)
+node_modules/
+.next/
+.env
+.env*.local

@@ -1,0 +1,350 @@
+CRITICAL - 2026-03-21 05:10:37 --> ErrorException: Maximum execution time of 30 seconds exceeded
+[Method: GET, Route: image/1774035533_Gemini_Generated_Image_ujoqiwujoqiwujoq.png]
+in APPPATH\Controllers\Task.php on line 126.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-03-21 05:42:07 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: detail]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:09 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: dashboard]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:12 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: dashboard]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:12 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:13 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:15 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:17 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:17 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:17 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:18 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:42:18 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:46:25 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:46:26 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:46:26 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: /]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:51:47 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: dashboard]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 05:52:01 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: dashboard]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 07:05:21 --> Error: Class "App\Filters\AuthFilter" not found
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 07:05:23 --> Error: Class "App\Filters\AuthFilter" not found
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 07:06:16 --> Error: Class "App\Filters\AuthFilter" not found
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Filters\Filters.php on line 299.
+ 1 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 2 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 3 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 07:06:29 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: dashboard]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 07:06:33 --> ErrorException: Undefined variable $tasks
+[Method: GET, Route: dashboard]
+in APPPATH\Filters\AuthFilter.php on line 75.
+ 1 APPPATH\Filters\AuthFilter.php(75): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 VENDORPATH\composer\ClassLoader.php(576): include('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\app\\Filters\\AuthFilter.php')
+ 3 VENDORPATH\composer\ClassLoader.php(427): {closure:Composer\Autoload\ClassLoader::initializeIncludeClosure():575}()
+ 4 SYSTEMPATH\Filters\Filters.php(299): Composer\Autoload\ClassLoader->loadClass()
+ 5 SYSTEMPATH\Filters\Filters.php(239): CodeIgniter\Filters\Filters->createFilter()
+ 6 SYSTEMPATH\Filters\Filters.php(221): CodeIgniter\Filters\Filters->runBefore()
+ 7 SYSTEMPATH\CodeIgniter.php(465): CodeIgniter\Filters\Filters->run()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+CRITICAL - 2026-03-21 07:06:59 --> CodeIgniter\Filters\Exceptions\FilterException: "auth" filter must have a matching alias defined.
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Filters\Filters.php on line 590.
+ 1 SYSTEMPATH\Filters\Filters.php(590): CodeIgniter\Filters\Exceptions\FilterException::forNoAlias()
+ 2 SYSTEMPATH\Filters\Filters.php(641): CodeIgniter\Filters\Filters->enableFilter()
+ 3 SYSTEMPATH\CodeIgniter.php(453): CodeIgniter\Filters\Filters->enableFilters()
+ 4 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\ci4-app\\public\\index.php')
+ERROR - 2026-03-21 11:51:36 --> Table 'users' already exists
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query()
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query()
+ 5 APPPATH\Database\Migrations\2024-01-01-000001_CreateUsersTable.php(38): CodeIgniter\Database\Forge->createTable()
+ 6 SYSTEMPATH\Database\MigrationRunner.php(1014): App\Database\Migrations\CreateUsersTable->up()
+ 7 SYSTEMPATH\Database\MigrationRunner.php(202): CodeIgniter\Database\MigrationRunner->migrate()
+ 8 SYSTEMPATH\Commands\Database\Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest()
+ 9 SYSTEMPATH\CLI\SignalTrait.php(245): CodeIgniter\Commands\Database\Migrate::{closure:CodeIgniter\Commands\Database\Migrate::run():88}()
+10 SYSTEMPATH\Commands\Database\Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked()
+11 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run()
+12 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run()
+13 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+14 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand()
+15 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark()
+ERROR - 2026-03-21 11:52:16 --> Unknown column 'created_at' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query()
+ 2 SYSTEMPATH\Database\BaseConnection.php(769): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH\Database\BaseConnection.php(686): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1841): CodeIgniter\Database\BaseConnection->query()
+ 5 SYSTEMPATH\Database\BaseBuilder.php(2230): CodeIgniter\Database\BaseBuilder->batchExecute()
+ 6 APPPATH\Database\Seeds\UserSeeder.php(25): CodeIgniter\Database\BaseBuilder->insertBatch()
+ 7 SYSTEMPATH\Database\Seeder.php(155): App\Database\Seeds\UserSeeder->run()
+ 8 SYSTEMPATH\Commands\Database\Seed.php(79): CodeIgniter\Database\Seeder->call()
+ 9 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Database\Seed->run()
+10 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run()
+11 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+12 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand()
+13 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark()

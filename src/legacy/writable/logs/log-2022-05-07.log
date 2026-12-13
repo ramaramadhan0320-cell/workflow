@@ -1,0 +1,52 @@
+DEBUG - 2022-05-07 06:58:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2022-05-07 06:58:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2022-05-07 12:38:13 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\app\Controllers\Auth.php(25): CodeIgniter\BaseModel->first()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\Auth->process()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#13 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\BaseModel.php(713): CodeIgniter\Model->doFirst()
+#5 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\app\Controllers\Auth.php(25): CodeIgniter\BaseModel->first()
+#6 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\CodeIgniter.php(951): App\Controllers\Auth->process()
+#7 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#8 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#9 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\public\index.php(59): CodeIgniter\Boot::bootWeb()
+#12 C:\Users\Productiv\Documents\visual studio code\website development project\code ignighter\sector\src\src\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2022-05-07 12:38:13 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: login/process]
+in SYSTEMPATH\Database\BaseConnection.php on line 465.
+ 1 SYSTEMPATH\Database\BaseConnection.php(654): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH\Model.php(296): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(713): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\Auth.php(25): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(951): App\Controllers\Auth->process()
+ 7 SYSTEMPATH\CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH\CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Productiv\\Documents\\visual studio code\\website development project\\code ignighter\\sector\\src\\src\\public\\index.php')
