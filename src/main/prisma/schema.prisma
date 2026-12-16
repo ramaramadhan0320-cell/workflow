@@ -100,25 +100,6 @@ model IotAttendance {
   @@map("iot_attendance")
 }
 
-model IotDevice {
-  id          Int       @id @default(autoincrement())
-  device_name String    @db.VarChar(100)
-  category    String    @default("sistem") @db.VarChar(20)
-  system_type String    @default("none") @db.VarChar(30)
-  publish_url String?   @db.VarChar(500)
-  device_ip   String    @db.VarChar(100)
-  device_port Int?      @default(80)
-  stream_path String?   @db.VarChar(255)
-  api_token   String?   @unique @db.VarChar(128)
-  status      String?   @default("offline") @db.VarChar(50)
-  last_seen   DateTime?
-  location    String?   @db.VarChar(150)
-  created_at  DateTime? @default(now())
-  updated_at  DateTime? @updatedAt
-
-  @@map("iot_devices")
-}
-
 model WarehouseItem {
   id         Int                 @id @default(autoincrement())
   item_name  String              @db.VarChar(150)

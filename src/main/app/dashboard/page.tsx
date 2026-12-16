@@ -11,11 +11,11 @@ export default async function DashboardPage() {
   const user = await getAuthFromRequest();
   if (!user) redirect("/login");
 
-  const [taskCount, userCount, annCount, deviceCount, recentTasks, recentAnns] = await Promise.all([
+  const [taskCount, userCount, annCount, warehouseCount, recentTasks, recentAnns] = await Promise.all([
     prisma.task.count().catch(() => 0),
     prisma.user.count({ where: { deleted_at: null } }).catch(() => 0),
     prisma.announcement.count().catch(() => 0),
-    prisma.iotDevice.count().catch(() => 0),
+    prisma.warehouseItem.count().catch(() => 0),
     prisma.task.findMany({ orderBy: { id: "desc" }, take: 5 }).catch(() => []),
     prisma.announcement.findMany({ orderBy: { created_at: "desc" }, take: 5 }).catch(() => []),
   ]);
@@ -24,7 +24,7 @@ export default async function DashboardPage() {
     { label: "Total Tasks", value: taskCount, href: "/detail", icon: CheckSquare, tone: "bg-blue-50 text-blue-600" },
     { label: "Active Employees", value: userCount, href: "/roles", icon: Users, tone: "bg-emerald-50 text-emerald-600" },
     { label: "Announcements", value: annCount, href: "/announcement", icon: Megaphone, tone: "bg-amber-50 text-amber-600" },
-    { label: "IoT Devices", value: deviceCount, href: "/integration", icon: Cpu, tone: "bg-violet-50 text-violet-600" },
+    { label: "Warehouse Items", value: warehouseCount, href: "/warehouse", icon: Cpu, tone: "bg-violet-50 text-violet-600" },
   ];
 
   return (
