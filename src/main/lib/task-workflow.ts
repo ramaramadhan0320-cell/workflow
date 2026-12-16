@@ -1,18 +1,25 @@
+import { TaskStatus } from "@prisma/client";
+
 export const TASK_STATUSES = [
   "pending",
-  "payment pending",
+  "payment_pending",
   "proses",
   "finishing",
   "done",
 ] as const;
 
-export type TaskStatus = (typeof TASK_STATUSES)[number];
+export function normalizeTaskStatus(input: string): TaskStatus | null {
+  const s = input.trim().toLowerCase().replace(/\s+/g, "_");
+  if ((TASK_STATUSES as readonly string[]).includes(s)) return s as TaskStatus;
+  return null;
+}
 
-export function isValidTaskStatus(status: string): status is TaskStatus {
-  return (TASK_STATUSES as readonly string[]).includes(status);
+export function isValidTaskStatus(status: string): boolean {
+  return normalizeTaskStatus(status) !== null;
 }
 
 export function canTransitionTaskStatus(nextStatus: string, paidPaymentCount: number): boolean {
-  if (nextStatus === "proses" && paidPaymentCount <= 0) return false;
+  const norm = normalizeTaskStatus(nextStatus);
+  if (norm === "proses" && paidPaymentCount <= 0) return false;
   return true;
 }

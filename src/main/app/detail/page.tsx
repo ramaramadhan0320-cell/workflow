@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAuthFromRequest } from "@/lib/request-auth";
+import { getAuthFromRequest, isAdmin } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { TaskCrudClient } from "./task-crud-client";
@@ -13,13 +13,13 @@ export default async function DetailTasksPage() {
     id: t.id,
     task_name: t.task_name,
     consumer: t.consumer,
-    status: t.status,
+    status: String(t.status),
     date_entry: t.date_entry ? t.date_entry.toISOString().slice(0, 10) : null,
   }));
 
   return (
     <AppShell username={auth.username} role={auth.role} title="Task Management" subtitle={`${tasks.length} records`}>
-      <TaskCrudClient initialTasks={serialized} />
+      <TaskCrudClient initialTasks={serialized} isAdmin={isAdmin(auth)} />
     </AppShell>
   );
 }

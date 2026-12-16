@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthFromRequest, isAdmin } from "@/lib/request-auth";
-import { canTransitionTaskStatus, isValidTaskStatus } from "@/lib/task-workflow";
+import { canTransitionTaskStatus, normalizeTaskStatus } from "@/lib/task-workflow";
 import { handlePrismaError } from "@/lib/prisma-error";
 
 export async function POST(req: NextRequest) {
@@ -13,18 +13,20 @@ export async function POST(req: NextRequest) {
   const id = Number(body.id);
   if (!id) return NextResponse.json({ status: 400, message: "Task id wajib" }, { status: 400 });
 
+  let nextStatus = undefined;
   if (body.status !== undefined) {
-    const nextStatus = String(body.status).toLowerCase();
-    if (!isValidTaskStatus(nextStatus)) {
+    const parsed = normalizeTaskStatus(String(body.status));
+    if (!parsed) {
       return NextResponse.json({ status: 400, message: "Status task tidak valid" }, { status: 400 });
     }
     const paidCount = await prisma.payment.count({ where: { task_id: id, status: "paid" } });
-    if (!canTransitionTaskStatus(nextStatus, paidCount)) {
+    if (!canTransitionTaskStatus(parsed, paidCount)) {
       return NextResponse.json(
         { status: 400, message: "Pembayaran harus dikonfirmasi lunas (paid) sebelum masuk tahap proses" },
         { status: 400 }
       );
     }
+    nextStatus = parsed;
   }
 
   try {
@@ -33,7 +35,7 @@ export async function POST(req: NextRequest) {
       data: {
         task_name: body.task_name ?? undefined,
         consumer: body.consumer ?? undefined,
-        status: body.status ? String(body.status).toLowerCase() : undefined,
+        status: nextStatus,
         note: body.note ?? undefined,
       },
     });
