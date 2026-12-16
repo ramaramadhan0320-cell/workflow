@@ -69,11 +69,20 @@ export function ProfileFormClient({
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label>Bank Tujuan</Label>
-                <Input value={bank} onChange={(e) => setBank(e.target.value)} />
+                <Label>Bank / E-Wallet Tujuan</Label>
+                <select
+                  value={bank}
+                  onChange={(e) => setBank(e.target.value)}
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                >
+                  <option value="">Pilih Bank / E-Wallet</option>
+                  {["BCA", "Mandiri", "BNI", "BRI", "SeaBank", "DANA", "OVO", "GoPay"].map((b) => (
+                    <option key={b} value={b}>{b}</option>
+                  ))}
+                </select>
               </div>
               <div className="space-y-1">
-                <Label>Nomor Rekening</Label>
+                <Label>Nomor Rekening / HP</Label>
                 <Input value={rekening} onChange={(e) => setRekening(e.target.value)} />
               </div>
             </div>

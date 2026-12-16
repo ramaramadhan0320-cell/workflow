@@ -23,7 +23,8 @@ export async function POST(req: NextRequest) {
     data: {
       role: body.role ?? undefined,
       email: body.email ?? undefined,
-      gaji_total: body.gaji_total ?? undefined,
+      gaji_total: body.gaji_total !== undefined ? Number(body.gaji_total) : undefined,
+      rfid_id: body.rfid_id !== undefined ? (body.rfid_id ? String(body.rfid_id).trim() : null) : undefined,
       can_announce: typeof body.can_announce === "boolean" ? body.can_announce : undefined,
     },
   });

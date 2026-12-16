@@ -20,7 +20,9 @@ export function RolesCrudClient({ initialUsers }: { initialUsers: UserRow[] }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("user");
+  const [role, setRole] = useState("karyawan");
+  const [gaji, setGaji] = useState("");
+  const [rfid, setRfid] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -32,7 +34,14 @@ export function RolesCrudClient({ initialUsers }: { initialUsers: UserRow[] }) {
       const res = await fetch("/roles/store", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password, email: email || undefined, role }),
+        body: JSON.stringify({
+          username,
+          password,
+          email: email || undefined,
+          role,
+          gaji_total: gaji ? Number(gaji) : 0,
+          rfid_id: rfid || undefined,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -42,6 +51,8 @@ export function RolesCrudClient({ initialUsers }: { initialUsers: UserRow[] }) {
       setUsername("");
       setPassword("");
       setEmail("");
+      setGaji("");
+      setRfid("");
       router.refresh();
     } finally {
       setBusy(false);
@@ -83,17 +94,19 @@ export function RolesCrudClient({ initialUsers }: { initialUsers: UserRow[] }) {
         </CardHeader>
         <CardContent className="pt-4 space-y-3">
           {error && <p className="rounded bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>}
-          <form onSubmit={handleCreate} className="grid gap-3 sm:grid-cols-5">
+          <form onSubmit={handleCreate} className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <Input placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} required />
             <Input type="password" placeholder="Password (min 6)" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            <Input type="email" placeholder="Email (opsional)" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input type="number" placeholder="Gaji Pokok (Rp)" value={gaji} onChange={(e) => setGaji(e.target.value)} />
+            <Input placeholder="RFID ID (opsional)" value={rfid} onChange={(e) => setRfid(e.target.value)} />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
               className="h-9 rounded-md border border-input bg-background px-3 text-sm"
             >
-              <option value="user">User</option>
+              <option value="karyawan">Karyawan</option>
               <option value="admin">Admin</option>
+              <option value="owner">Owner</option>
             </select>
             <Button type="submit" disabled={busy} className="gap-1.5">
               <UserPlus className="h-4 w-4" /> Tambah
