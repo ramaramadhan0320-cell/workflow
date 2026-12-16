@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs/promises";
 import path from "path";
+import { prisma } from "@/lib/prisma";
 import { getAuthFromRequest } from "@/lib/request-auth";
-import { getBankUploadDir, sanitizeFilename } from "@/lib/files";
+import { sanitizeFilename } from "@/lib/files";
+import { storagePut } from "@/lib/storage";
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
 const ALLOWED_EXT = new Set([".pdf", ".png", ".jpg", ".jpeg", ".xlsx", ".xls", ".docx", ".csv"]);
@@ -30,11 +31,23 @@ export async function POST(req: NextRequest) {
   const err = validateUploadFile(file);
   if (err) return NextResponse.json({ status: 400, message: err }, { status: 400 });
 
-  const bankDir = getBankUploadDir();
-  await fs.mkdir(bankDir, { recursive: true });
   const safeName = `${Date.now()}_${sanitizeFilename(file.name)}`;
+  const storageKey = `bank-files/${safeName}`;
   const buffer = Buffer.from(await file.arrayBuffer());
-  await fs.writeFile(path.join(bankDir, safeName), buffer);
+  await storagePut(storageKey, buffer, file.type || "application/octet-stream");
 
-  return NextResponse.json({ status: 201, message: "File uploaded", filename: safeName }, { status: 201 });
+  const record = await prisma.bankFile.create({
+    data: {
+      original_name: file.name,
+      storage_key: storageKey,
+      mime_type: file.type || "application/octet-stream",
+      file_size: BigInt(file.size),
+      uploaded_by: Number(auth.sub),
+    },
+  });
+
+  return NextResponse.json(
+    { status: 201, message: "File uploaded", data: { id: record.id, filename: record.original_name, storage_key: record.storage_key } },
+    { status: 201 }
+  );
 }
