@@ -13,6 +13,7 @@ model User {
   username            String    @unique @db.VarChar(100)
   password            String    @db.VarChar(255)
   profile             String?   @db.VarChar(255)
+  avatar_key          String?   @db.VarChar(255)
   alamat              String?   @db.Text
   tempat_lahir        String?   @db.VarChar(100)
   tanggal_lahir       DateTime? @db.Date
@@ -22,9 +23,10 @@ model User {
   gaji_total          Decimal?  @db.Decimal(15, 2)
   bank_tujuan         String?   @db.VarChar(100)
   nomor_rekening      String?   @db.VarChar(100)
-  role                String?   @default("user") @db.VarChar(50)
+  role                String    @default("karyawan") @db.VarChar(50)
+  rfid_id             String?   @unique @db.VarChar(64)
   secret_key          String?   @db.VarChar(64)
-  can_announce        Boolean   @default(false)
+  can_announce        Boolean   @default(true)
   deleted_at          DateTime?
 
   @@map("users")
@@ -37,6 +39,7 @@ model Task {
   status     String?   @default("pending") @db.VarChar(50)
   date_entry DateTime? @db.Date
   image      String?   @db.VarChar(255)
+  image_key  String?   @db.VarChar(255)
   note       String?   @db.Text
 
   @@map("tasks")
@@ -63,6 +66,8 @@ model Kehadiran {
   user_id    Int
   tanggal    DateTime  @db.Date
   status     String    @db.VarChar(50)
+  jam_masuk  String?   @db.VarChar(16)
+  metode     String?   @default("manual") @db.VarChar(20)
   created_at DateTime? @default(now())
 
   @@unique([user_id, tanggal])
@@ -98,9 +103,13 @@ model IotAttendance {
 model IotDevice {
   id          Int       @id @default(autoincrement())
   device_name String    @db.VarChar(100)
+  category    String    @default("sistem") @db.VarChar(20)
+  system_type String    @default("none") @db.VarChar(30)
+  publish_url String?   @db.VarChar(500)
   device_ip   String    @db.VarChar(100)
   device_port Int?      @default(80)
   stream_path String?   @db.VarChar(255)
+  api_token   String?   @unique @db.VarChar(128)
   status      String?   @default("offline") @db.VarChar(50)
   last_seen   DateTime?
   location    String?   @db.VarChar(150)
@@ -110,32 +119,67 @@ model IotDevice {
   @@map("iot_devices")
 }
 
+model WarehouseItem {
+  id         Int                 @id @default(autoincrement())
+  item_name  String              @db.VarChar(150)
+  color_code String              @unique @db.VarChar(50)
+  qty        Int                 @default(0)
+  created_at DateTime            @default(now())
+  updated_at DateTime            @updatedAt
+  logs       WarehouseStockLog[]
+
+  @@map("warehouse_items")
+}
+
+model WarehouseStockLog {
+  id             Int           @id @default(autoincrement())
+  item_id        Int
+  item           WarehouseItem @relation(fields: [item_id], references: [id], onDelete: Cascade)
+  device_id      Int?
+  user_id        Int?
+  change_amount  Int
+  source         String        @db.VarChar(30)
+  detected_color String?       @db.VarChar(50)
+  recorded_at    DateTime      @default(now())
+
+  @@map("warehouse_stock_logs")
+}
+
 model Bonus {
-  id      Int      @id @default(autoincrement())
-  user_id Int
-  tanggal DateTime @db.Date
-  nominal Decimal  @db.Decimal(15, 2)
+  id           Int      @id @default(autoincrement())
+  user_id      Int
+  tanggal      DateTime @db.Date
+  nominal      Decimal  @db.Decimal(15, 2)
+  alasan       String?  @db.VarChar(255)
+  period_month Int?
+  period_year  Int?
 
   @@map("bonus")
 }
 
 model Cashbon {
-  id      Int      @id @default(autoincrement())
-  user_id Int
-  tanggal DateTime @db.Date
-  nominal Decimal  @db.Decimal(15, 2)
+  id           Int      @id @default(autoincrement())
+  user_id      Int
+  tanggal      DateTime @db.Date
+  nominal      Decimal  @db.Decimal(15, 2)
+  alasan       String?  @db.VarChar(255)
+  period_month Int?
+  period_year  Int?
 
   @@map("cashbon")
 }
 
 model SlipGaji {
-  id         Int       @id @default(autoincrement())
-  user_id    Int
-  filename   String    @db.VarChar(255)
-  status     String?   @default("pending") @db.VarChar(50)
-  sent_at    DateTime?
-  created_at DateTime? @default(now())
-  updated_at DateTime? @updatedAt
+  id           Int       @id @default(autoincrement())
+  user_id      Int
+  filename     String    @db.VarChar(255)
+  storage_key  String?   @db.VarChar(255)
+  period_month Int?
+  period_year  Int?
+  status       String?   @default("submitted") @db.VarChar(50)
+  sent_at      DateTime?
+  created_at   DateTime? @default(now())
+  updated_at   DateTime? @updatedAt
 
   @@map("slip_gaji")
 }
@@ -146,6 +190,7 @@ model WithdrawalBypass {
   admin_id       Int?
   admin_username String?   @db.VarChar(100)
   bypass_token   String?   @db.VarChar(255)
+  resign_date    DateTime? @db.Date
   created_at     DateTime? @default(now())
   expires_at     DateTime?
   is_active      Boolean   @default(true)
@@ -161,10 +206,20 @@ model Report {
   harga_masuk       Decimal?  @db.Decimal(15, 2)
   tanggal_transaksi DateTime? @db.Date
   tipe_transaksi    String?   @db.VarChar(50)
+  source_type       String    @default("manual") @db.VarChar(20)
   created_at        DateTime? @default(now())
   updated_at        DateTime? @updatedAt
 
   @@map("reports")
+}
+
+model DailyModal {
+  id         Int      @id @default(autoincrement())
+  tanggal    DateTime @unique @db.Date
+  modal_awal Decimal  @default(0) @db.Decimal(15, 2)
+  updated_at DateTime @updatedAt
+
+  @@map("daily_modals")
 }
 
 model Announcement {
@@ -172,11 +227,23 @@ model Announcement {
   user_id    Int
   title      String    @db.VarChar(255)
   content    String    @db.Text
-  status     String?   @default("pending") @db.VarChar(50)
+  status     String?   @default("approved") @db.VarChar(50)
   created_at DateTime? @default(now())
   updated_at DateTime? @updatedAt
 
   @@map("announcements")
+}
+
+model BankFile {
+  id            Int      @id @default(autoincrement())
+  original_name String   @db.VarChar(255)
+  storage_key   String   @unique @db.VarChar(255)
+  mime_type     String?  @db.VarChar(100)
+  file_size     BigInt   @default(0)
+  uploaded_by   Int?
+  created_at    DateTime @default(now())
+
+  @@map("bank_files")
 }
 
 model CustomModule {
