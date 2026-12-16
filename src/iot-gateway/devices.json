@@ -1,0 +1,30 @@
+[
+  {
+    "device_id": "rfid-lobby-01",
+    "name": "RFID Reader Lobby",
+    "adapter": "rfid",
+    "mode": "push",
+    "emits": ["absensi_rfid"],
+    "actions": []
+  },
+  {
+    "device_id": "color-warehouse-01",
+    "name": "Sensor Warna Gudang",
+    "adapter": "color_sensor",
+    "mode": "push",
+    "emits": ["warehouse_color"],
+    "actions": []
+  },
+  {
+    "device_id": "relay-workshop-01",
+    "name": "Panel Listrik Workshop",
+    "adapter": "relay",
+    "mode": "control",
+    "target_url": "http://192.168.1.50/api/relay",
+    "emits": [],
+    "actions": [
+      { "command": "power_on", "label": "Nyalakan Listrik" },
+      { "command": "power_off", "label": "Matikan Listrik" }
+    ]
+  }
+]
