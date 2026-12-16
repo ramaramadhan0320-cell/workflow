@@ -76,6 +76,19 @@ func main() {
 		adapterName := r.PathValue("adapter")
 		deviceID := r.PathValue("device_id")
 
+		list, _ := loadDevices(devicesFile)
+		registered := false
+		for _, d := range list {
+			if d.DeviceID == deviceID && d.Adapter == adapterName {
+				registered = true
+				break
+			}
+		}
+		if !registered {
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "unregistered device_id or mismatched adapter"})
+			return
+		}
+
 		adapter, ok := adapters[adapterName]
 		if !ok {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "unknown adapter: " + adapterName})
