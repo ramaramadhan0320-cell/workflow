@@ -1,38 +1,51 @@
-# Architecture
+# Architecture (v2.2)
 
 ## Struktur Direktori
 
 ```text
 workflow/
-├── docs/               # Dokumentasi proyek
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── COMMANDS.md
+│   ├── CONTRIBUTIONS.md
+│   └── PRD_WORKFLOW_v2.2.pdf
 ├── src/
-│   ├── legacy/         # Aplikasi lama (CodeIgniter 4 / PHP) sebagai referensi
-│   └── main/           # Aplikasi utama (Next.js 16 Fullstack)
+│   ├── legacy/         # Aplikasi lama (CodeIgniter 4 / PHP) — arsip referensi
+│   ├── main/           # Aplikasi utama (Next.js 16 Fullstack ERP + REST API)
+│   └── iot-gateway/    # OpenWrt IoT Gateway (Go stdlib, Adapter Pattern)
 └── README.md
 ```
 
-## Tech Stack (`src/main`)
+## Tech Stack
 
-- **Framework**: Next.js 16 (App Router, Turbopack)
-- **UI**: Tailwind CSS v4 + `shadcn/ui` + `lucide-react`
-- **Database**: MySQL diakses melalui Prisma 6 (`prisma/schema.prisma`)
-- **Auth & Security**: `jose` (HS256 JWT) + `bcryptjs` (kompatibel dengan hash PHP `$2y$`)
-- **Testing**: Vitest (`tests/*.test.ts`)
+- **ERP Server (`src/main`)**: Next.js 16 (App Router, Turbopack), Tailwind CSS v4, `shadcn/ui`, `lucide-react`
+- **Database**: Supabase PostgreSQL via Prisma 6 (`src/main/prisma/schema.prisma`)
+- **Storage Engine v2**: S3-Compatible (`@aws-sdk/client-s3` — mendukung Supabase Storage, AWS S3, Cloudflare R2, MinIO, dengan fallback disk lokal)
+- **Auth & RBAC**: `jose` (HS256 JWT) + `bcryptjs` (`$2y$` compatible), 3 peran (`owner`, `admin`, `karyawan`), rate limiting 5 req/menit
+- **Documents & Export**: `pdf-lib` (Slip Gaji PDF resmi), `xlsx` (Export Laporan Harian `.xlsx`)
+- **OpenWrt IoT Gateway (`src/iot-gateway`)**: Go 1.22+ (100% stdlib, 0 external dependencies)
+- **Testing**: Vitest (`src/main/tests/`) & `go test` (`src/iot-gateway/main_test.go`)
 
-## Autentikasi & Routing
+## Arsitektur IoT Modular (OpenWrt Gateway)
 
-- **Web**: Login via `POST /login/process` menyimpan JWT ke HTTP-only cookie `workflow_session`.
-- **Android API**: Login via `POST /api-android/auth/login` mengembalikan `token` (access) dan `refresh_token`.
-- **Versioning**: `next.config.ts` me-rewrite `/api-android/v1/:path*` ke `/api-android/:path*` sehingga kedua versi memakai handler yang sama tanpa duplikasi.
-- **Shared Auth Guard**: `lib/request-auth.ts` menerima baik `Authorization: Bearer <token>` maupun cookie `workflow_session`.
+Semua komunikasi ke/dari perangkat IoT wajib melalui **OpenWrt IoT Gateway (`src/iot-gateway`)**. Server ERP tidak menyimpan tabel daftar device (`iot_devices` dihapus) dan tidak perlu mengenal format raw tiap perangkat:
 
-## Daftar Modul
+1. **Dynamic Discovery (`GET /devices`)**: ERP (`/integration`) memanggil `GET /api/v2/iot/gateway/devices` -> OpenWrt membaca `devices.json` secara dinamis.
+   - `mode: "push"` (RFID, Sensor Warna): tampil sebagai info saja (tidak ada tombol aksi dari server).
+   - `mode: "control"` (Relay Listrik, dll.): otomatis merender tombol aksi sesuai `actions` yang dideklarasikan OpenWrt.
+2. **Uplink (`Alat IoT -> OpenWrt -> ERP`)**: Alat kirim payload raw ke `POST /ingest/{adapter}/{device_id}` -> Adapter Go menstandarisasi ke `{ event, device_id, payload, timestamp }` -> diteruskan ke `POST /api/v2/iot/gateway/ingest` (`X-GATEWAY-TOKEN`).
+3. **Downlink (`ERP -> OpenWrt -> Alat IoT`)**: Admin/Owner klik tombol aksi -> `POST /api/v2/iot/gateway/command` -> OpenWrt menerjemahkan perintah standar ke payload raw alat via Adapter -> kirim ke perangkat LAN.
 
-1. **Auth & Health**: `/login`, `/logout`, `/health`, `/api-android/auth/*`
-2. **Dashboard, Profile & Roles**: `/dashboard`, `/profile`, `/roles`, `/api-android/dashboard/summary`, `/api-android/roles/list`
-3. **Absensi & IoT Scanner**: `/absensi`, `/integration`, `/api/absensi/submit`, `/api/iot/*` (CORS enabled)
-4. **Task & Task Payment**: `/detail`, `/task/*`, `/payment/store`, `/api/tasks`, `/api-android/task/*`
-5. **Payment & Slip Gaji**: `/payment`, `/payment-management`, `/api-android/payment/*`
-6. **Report, Announcement & Bank File**: `/report`, `/announcement`, `/bank-file`, `/api-android/report/*`, `/api-android/announcement/*`, `/api-android/bank-file/*`
+## Modul Utama (`src/main`)
 
-Untuk menjalankan aplikasi, database, atau test, lihat [COMMANDS.md](./COMMANDS.md).
+1. **Auth & Health**: `/login`, `/logout`, `/health`, `/api-android/auth/*` (rewrite `/api-android/v1/*`)
+2. **Dashboard, Profile & SDM/Roles**: `/dashboard`, `/profile`, `/roles` (`owner`/`admin`/`karyawan`, `gaji_total`, `rfid_id`)
+3. **Tasklist & Payment Lock**: `/detail`, `/task/*`, `/payment/store` (5 tahap: `pending` -> `payment pending` -> `proses` [wajib `paid`] -> `finishing` -> `done` + auto-sync ke `/report` label `sistem`)
+4. **Stok Gudang (`/warehouse`)**: Master barang + kode warna unik, penyesuaian manual `+/-` (`/api/v2/warehouse/items/[id]/adjust`), sinkronisasi otomatis via event `warehouse_color`
+5. **Absensi & IoT Gateway**: `/absensi` (WIB `Asia/Jakarta` unique per hari), `/integration` (Dynamic Discovery)
+6. **Payroll & Payment Management**: `/payment` (`GajiPokok / 30`, potongan Sakit `0.5x` & Izin `1x`, PDF Slip Gaji), `/payment-management` (ACC `payroll/submitted/` -> `payroll/acc/`, Flush per user, Bypass pro-rata)
+7. **Financial Report**: `/report` (reset harian, Modal Awal, statistik Manpower, export `.xlsx`)
+8. **Announcement & Document Vault**: `/announcement`, `/bank-file` (Storage Engine v2 + metadata `bank_files`)
+9. **Modular Iframe Apps**: `/modules` & `/m/[slug]` (tambah modul eksternal berbasis iframe dengan validasi anti-bentrok route)
+
+Untuk menjalankan aplikasi, database, build, atau cross-compile OpenWrt, lihat [COMMANDS.md](./COMMANDS.md).

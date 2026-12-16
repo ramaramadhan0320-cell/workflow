@@ -1,8 +1,8 @@
 # Commands Reference
 
-Semua perintah pengembangan dijalankan dari folder `src/main` kecuali disebutkan lain.
+Semua perintah aplikasi utama dijalankan dari folder `src/main`, sedangkan gateway IoT dari `src/iot-gateway`.
 
-## Setup Awal
+## Setup Awal (`src/main`)
 
 ```powershell
 cd src/main
@@ -11,47 +11,50 @@ npm install
 npx prisma generate
 ```
 
-## Development
+## Development (`src/main`)
 
 ```powershell
 cd src/main
 npm run dev
 ```
 
-## Database (Prisma)
+## Database & Seed (`src/main`)
 
 ```powershell
 cd src/main
-# Sinkronkan schema dari MySQL yang sudah ada
-npx prisma db pull
+# Push skema Prisma ke Supabase PostgreSQL
+npx prisma db push
 
-# Generate Prisma Client setelah mengubah prisma/schema.prisma
+# Generate Prisma Client
 npx prisma generate
 
-# Buka Prisma Studio (GUI database)
+# Seed akun default admin (admin / admin123)
+npm run seed
+
+# Buka Prisma Studio
 npx prisma studio
 ```
 
-## Testing & Verifikasi
+## Testing & Build (`src/main`)
 
 ```powershell
 cd src/main
-# Jalankan seluruh unit test (Vitest)
 npm test
-
-# Cek tipe TypeScript
 npx tsc --noEmit
-
-# Build produksi Next.js
 npm run build
-
-# Jalankan hasil build produksi
 npm start
 ```
 
-## Lint
+## OpenWrt IoT Gateway (`src/iot-gateway`)
 
 ```powershell
-cd src/main
-npm run lint
+cd src/iot-gateway
+# Jalankan unit test adapter
+go test -v ./...
+
+# Cross-compile untuk OpenWrt ARM64 (Raspberry Pi / STB)
+$env:GOOS="linux"; $env:GOARCH="arm64"; $env:CGO_ENABLED="0"; go build -ldflags="-s -w" -o iot-gateway-arm64 .
+
+# Cross-compile untuk OpenWrt MIPSLE (Router umum)
+$env:GOOS="linux"; $env:GOARCH="mipsle"; $env:GOMIPS="softfloat"; $env:CGO_ENABLED="0"; go build -ldflags="-s -w" -o iot-gateway-mipsle .
 ```
