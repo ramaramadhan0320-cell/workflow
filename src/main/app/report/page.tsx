@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAuthFromRequest } from "@/lib/request-auth";
+import { getAuthFromRequest, isAdmin } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { ReportCrudClient } from "./report-crud-client";
@@ -7,6 +7,7 @@ import { ReportCrudClient } from "./report-crud-client";
 export default async function ReportPage() {
   const auth = await getAuthFromRequest();
   if (!auth) redirect("/login");
+  if (!isAdmin(auth)) redirect("/dashboard");
 
   const reports = await prisma.report.findMany({ orderBy: { id: "desc" }, take: 50 }).catch(() => []);
 

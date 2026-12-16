@@ -20,6 +20,12 @@ export async function getAuthFromRequest(req?: NextRequest): Promise<JwtPayload 
   return cookieToken ? verifyToken(cookieToken) : null;
 }
 
+export const VALID_ROLES = new Set(["admin", "owner", "karyawan"]);
+
 export function isAdmin(user: JwtPayload | null): boolean {
-  return Boolean(user && user.role.toLowerCase() === "admin");
+  if (!user) return false;
+  const r = user.role.toLowerCase();
+  return r === "admin" || r === "owner";
 }
+
+export const isAdminOrOwner = isAdmin;

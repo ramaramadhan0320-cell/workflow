@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAuthFromRequest } from "@/lib/request-auth";
+import { getAuthFromRequest, isAdmin } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +8,7 @@ import { AddIotDeviceClient } from "./add-device-client";
 export default async function IntegrationPage() {
   const auth = await getAuthFromRequest();
   if (!auth) redirect("/login");
+  if (!isAdmin(auth)) redirect("/dashboard");
 
   const [devices, logs] = await Promise.all([
     prisma.iotDevice.findMany({ orderBy: { id: "asc" } }).catch(() => []),

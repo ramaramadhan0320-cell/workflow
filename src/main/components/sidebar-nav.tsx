@@ -17,19 +17,21 @@ import {
   UserCircle,
   Blocks,
   Globe,
+  Package,
 } from "lucide-react";
 
 const NAV_GROUPS = [
   {
     label: "Overview",
-    items: [{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }],
+    items: [{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, adminOnly: false }],
   },
   {
     label: "Operations",
     items: [
-      { href: "/detail", label: "Task Management", icon: CheckSquare },
-      { href: "/absensi", label: "Attendance", icon: Clock },
-      { href: "/integration", label: "IoT Scanner", icon: Cpu },
+      { href: "/detail", label: "Task Management", icon: CheckSquare, adminOnly: false },
+      { href: "/warehouse", label: "Stok Gudang", icon: Package, adminOnly: false },
+      { href: "/absensi", label: "Attendance", icon: Clock, adminOnly: false },
+      { href: "/integration", label: "IoT Scanner", icon: Cpu, adminOnly: true },
     ],
   },
   {
@@ -37,7 +39,7 @@ const NAV_GROUPS = [
     items: [
       { href: "/payment", label: "Payroll & Slip", icon: CreditCard, adminOnly: false },
       { href: "/payment-management", label: "Payment Mgmt", icon: ShieldCheck, adminOnly: true },
-      { href: "/report", label: "Financial Report", icon: FileBarChart, adminOnly: false },
+      { href: "/report", label: "Financial Report", icon: FileBarChart, adminOnly: true },
     ],
   },
   {
@@ -60,7 +62,7 @@ interface CustomMod {
 
 export function SidebarNav({ role, onNavigate }: { role: string; onNavigate?: () => void }) {
   const pathname = usePathname();
-  const isAdmin = role.toLowerCase() === "admin";
+  const isAdmin = ["admin", "owner"].includes(role.toLowerCase());
   const [customMods, setCustomMods] = useState<CustomMod[]>([]);
 
   useEffect(() => {
