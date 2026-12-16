@@ -2,11 +2,13 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Trash2, CreditCard } from "lucide-react";
+import { Plus, Trash2, CreditCard, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBadge } from "@/components/status-badge";
+import { StatusSelect } from "@/components/status-select";
 
 export interface TaskRow {
   id: number;
@@ -36,6 +38,11 @@ export function TaskCrudClient({
   const [consumer, setConsumer] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Payment modal state (replaces native browser window.prompt)
+  const [payTask, setPayTask] = useState<TaskRow | null>(null);
+  const [payAmount, setPayAmount] = useState("");
+  const [payMethod, setPayMethod] = useState("transfer");
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -76,22 +83,30 @@ export function TaskCrudClient({
     router.refresh();
   }
 
-  async function handleQuickPay(t: TaskRow) {
-    const raw = window.prompt(`Masukkan nominal pembayaran lunas untuk "${t.task_name}" (Rp):`);
-    const amount = Number(raw);
+  async function handlePaySubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!payTask) return;
+    const amount = Number(payAmount);
     if (!amount || amount <= 0) return;
     setError("");
-    const res = await fetch("/payment/store", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ task_id: t.id, amount, payment_method: "transfer", status: "paid" }),
-    });
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
-      setError(data.message || "Gagal mencatat pembayaran");
-      return;
+    setBusy(true);
+    try {
+      const res = await fetch("/payment/store", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ task_id: payTask.id, amount, payment_method: payMethod, status: "paid" }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.message || "Gagal mencatat pembayaran");
+        return;
+      }
+      setPayTask(null);
+      setPayAmount("");
+      router.refresh();
+    } finally {
+      setBusy(false);
     }
-    router.refresh();
   }
 
   async function handleDelete(id: number) {
@@ -151,27 +166,39 @@ export function TaskCrudClient({
                   <td className="px-5 py-3 text-slate-600">{t.date_entry ?? "-"}</td>
                   <td className="px-5 py-3">
                     {isAdmin ? (
-                      <select
+                      <StatusSelect
                         value={t.status}
-                        onChange={(e) => handleStatusChange(t.id, e.target.value)}
-                        className="h-8 rounded-md border border-input bg-background px-2 text-xs"
-                      >
-                        {STATUS_OPTIONS.map((o) => (
-                          <option key={o.value} value={o.value}>{o.label}</option>
-                        ))}
-                      </select>
+                        options={STATUS_OPTIONS}
+                        onChange={(val) => handleStatusChange(t.id, val)}
+                      />
                     ) : (
                       <StatusBadge status={t.status.replace("_", " ")} />
                     )}
                   </td>
                   {isAdmin && (
-                    <td className="px-5 py-3 text-right space-x-1">
-                      <Button size="sm" variant="outline" onClick={() => handleQuickPay(t)} title="Konfirmasi Pembayaran">
-                        <CreditCard className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button size="sm" variant="ghost" className="text-red-600" onClick={() => handleDelete(t.id)}>
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
+                    <td className="px-5 py-3">
+                      <div className="flex flex-col items-end gap-1.5">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            setPayTask(t);
+                            setPayAmount("");
+                            setPayMethod("transfer");
+                          }}
+                          className="w-44 justify-start gap-1.5 text-xs"
+                        >
+                          <CreditCard className="h-3.5 w-3.5" /> Konfirmasi Pembayaran
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="w-44 justify-start gap-1.5 text-xs text-red-600 hover:bg-red-50 hover:text-red-700"
+                          onClick={() => handleDelete(t.id)}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" /> Delete
+                        </Button>
+                      </div>
                     </td>
                   )}
                 </tr>
@@ -185,6 +212,68 @@ export function TaskCrudClient({
           </table>
         </CardContent>
       </Card>
+
+      {payTask && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setPayTask(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900">Konfirmasi Pembayaran Lunas</h3>
+                <p className="text-xs text-slate-500">
+                  #{payTask.id} · {payTask.task_name}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPayTask(null)}
+                className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <form onSubmit={handlePaySubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label>Nominal Pembayaran (Rp)</Label>
+                <Input
+                  type="number"
+                  min="1"
+                  placeholder="Contoh: 250000"
+                  value={payAmount}
+                  onChange={(e) => setPayAmount(e.target.value)}
+                  required
+                  autoFocus
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Metode Pembayaran</Label>
+                <StatusSelect
+                  value={payMethod}
+                  options={[
+                    { value: "transfer", label: "Transfer Bank" },
+                    { value: "cash", label: "Cash / Tunai" },
+                    { value: "e-wallet", label: "E-Wallet" },
+                  ]}
+                  onChange={setPayMethod}
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="outline" size="sm" onClick={() => setPayTask(null)}>
+                  Batal
+                </Button>
+                <Button type="submit" size="sm" disabled={busy}>
+                  {busy ? "Menyimpan..." : "Konfirmasi Lunas"}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

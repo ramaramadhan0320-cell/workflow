@@ -2,17 +2,24 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { QrModal } from "@/components/qr-modal";
 
 export function ProfileFormClient({
+  userId,
+  username,
   initial,
 }: {
+  userId: number;
+  username: string;
   initial: { email: string; alamat: string; bank_tujuan: string; nomor_rekening: string };
 }) {
   const router = useRouter();
+  const [showQr, setShowQr] = useState(false);
   const [email, setEmail] = useState(initial.email);
   const [alamat, setAlamat] = useState(initial.alamat);
   const [bank, setBank] = useState(initial.bank_tujuan);
@@ -86,13 +93,18 @@ export function ProfileFormClient({
                 <Input value={rekening} onChange={(e) => setRekening(e.target.value)} />
               </div>
             </div>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Button type="submit">Simpan Profil</Button>
+              <Button type="button" variant="outline" onClick={() => setShowQr(true)} className="gap-1.5">
+                <QrCode className="h-4 w-4" /> Generate QR Saya
+              </Button>
               {profileMsg && <span className="text-xs text-slate-600">{profileMsg}</span>}
             </div>
           </form>
         </CardContent>
       </Card>
+
+      <QrModal user={showQr ? { id: userId, username } : null} onClose={() => setShowQr(false)} />
 
       <Card className="border-slate-200">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">

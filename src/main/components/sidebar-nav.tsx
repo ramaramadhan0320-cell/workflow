@@ -31,7 +31,7 @@ const NAV_GROUPS = [
       { href: "/detail", label: "Task Management", icon: CheckSquare, adminOnly: false },
       { href: "/warehouse", label: "Stok Gudang", icon: Package, adminOnly: false },
       { href: "/absensi", label: "Attendance", icon: Clock, adminOnly: false },
-      { href: "/integration", label: "IoT Scanner", icon: Cpu, adminOnly: true },
+      { href: "/integration", label: "IoT Hub", icon: Cpu, adminOnly: true },
     ],
   },
   {

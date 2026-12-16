@@ -15,6 +15,8 @@ export default async function ProfilePage() {
   return (
     <AppShell username={auth.username} role={auth.role} title="My Profile" subtitle={user?.role ?? auth.role}>
       <ProfileFormClient
+        userId={Number(auth.sub)}
+        username={auth.username}
         initial={{
           email: user?.email ?? "",
           alamat: user?.alamat ?? "",
