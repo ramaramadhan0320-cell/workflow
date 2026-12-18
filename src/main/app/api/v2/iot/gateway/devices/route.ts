@@ -15,15 +15,18 @@ export async function fetchGatewayDevices(): Promise<{
   devices: DiscoveredDevice[];
   error?: string;
 }> {
-  const gatewayUrl = process.env.IOT_GATEWAY_URL?.replace(/\/+$/, "");
-  const gatewayToken = process.env.IOT_GATEWAY_TOKEN || "";
+  const gatewayUrl = process.env.IOT_GATEWAY_URL
+    ?.trim()
+    .replace(/^["']|["']$/g, "")
+    .replace(/[/.]+$/, "");
+  const gatewayToken = (process.env.IOT_GATEWAY_TOKEN || "").trim().replace(/^["']|["']$/g, "");
   if (!gatewayUrl) {
     return { online: false, devices: [], error: "IOT_GATEWAY_URL belum dikonfigurasi di .env" };
   }
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3000);
+    const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(`${gatewayUrl}/devices`, {
       headers: { "X-GATEWAY-TOKEN": gatewayToken },
       signal: controller.signal,
@@ -39,8 +42,13 @@ export async function fetchGatewayDevices(): Promise<{
       online: true,
       devices: Array.isArray(json.devices) ? json.devices : [],
     };
-  } catch {
-    return { online: false, devices: [], error: "OpenWrt Gateway tidak dapat dijangkau (offline)" };
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : "unknown error";
+    return {
+      online: false,
+      devices: [],
+      error: `OpenWrt Gateway tidak dapat dijangkau (${reason})`,
+    };
   }
 }
 
