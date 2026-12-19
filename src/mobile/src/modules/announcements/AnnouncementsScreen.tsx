@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Button } from '../../components/Button'
@@ -7,29 +7,55 @@ import { CardHeader } from '../../components/CardHeader'
 import { EmptyState } from '../../components/EmptyState'
 import { Field } from '../../components/Field'
 import { TopBar } from '../../components/TopBar'
-import { announcements as seedPosts, type Announcement } from '../../data/mock'
+import { type Announcement } from '../../data/mock'
+import { errorMessage } from '../../api/client'
+import { mapAnnouncement } from '../../api/mappers'
+import { api } from '../../api/services'
 import { colors, fonts, radius, space } from '../../theme'
 
 export default function AnnouncementsScreen() {
-  const [posts, setPosts] = useState<Announcement[]>(seedPosts)
+  const [posts, setPosts] = useState<Announcement[]>([])
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
   const [errors, setErrors] = useState<{ title?: string; body?: string }>({})
   const [notice, setNotice] = useState<string | null>(null)
+  const [publishing, setPublishing] = useState(false)
 
-  const publish = () => {
+  useEffect(() => {
+    let cancelled = false
+    api.announcements().then(
+      (response) => {
+        if (!cancelled) setPosts(response.data.map(mapAnnouncement))
+      },
+      (error) => {
+        if (!cancelled) setNotice(errorMessage(error))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const publish = async () => {
     const nextErrors: typeof errors = {}
     if (!title.trim()) nextErrors.title = 'Judul pengumuman wajib diisi.'
     if (!body.trim()) nextErrors.body = 'Isi pengumuman wajib diisi.'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-    const nextId = posts.length ? Math.max(...posts.map((post) => post.id)) + 1 : 1
-    const today = new Date().toISOString().slice(0, 10)
-    setPosts((prev) => [{ id: nextId, title: title.trim(), body: body.trim(), date: today }, ...prev])
-    setTitle('')
-    setBody('')
-    setNotice('Pengumuman dipublikasikan.')
+    setPublishing(true)
+    try {
+      const response = await api.createAnnouncement(title.trim(), body.trim())
+      const created = mapAnnouncement(response.data)
+      setPosts((prev) => [created, ...prev])
+      setTitle('')
+      setBody('')
+      setNotice('Pengumuman dipublikasikan.')
+    } catch (error) {
+      setNotice(errorMessage(error))
+    } finally {
+      setPublishing(false)
+    }
   }
 
   return (
@@ -72,7 +98,7 @@ export default function AnnouncementsScreen() {
             inputStyle={styles.multiline}
             error={errors.body}
           />
-          <Button label="Publish" onPress={publish} />
+          <Button label="Publish" onPress={publish} loading={publishing} />
         </Card>
 
         <Card style={styles.card}>

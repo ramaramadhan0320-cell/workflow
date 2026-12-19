@@ -1,14 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import * as DocumentPicker from 'expo-document-picker'
-import { FileText, Upload } from 'lucide-react-native'
+import { FileText, Trash2, Upload } from 'lucide-react-native'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { CardHeader } from '../../components/CardHeader'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { EmptyState } from '../../components/EmptyState'
 import { TopBar } from '../../components/TopBar'
-import { documentFiles as seedFiles, type DocumentFile } from '../../data/mock'
+import { type DocumentFile } from '../../data/mock'
+import { errorMessage } from '../../api/client'
+import { mapBankFile } from '../../api/mappers'
+import { api } from '../../api/services'
 import { colors, fonts, radius, space } from '../../theme'
 
 function formatSize(bytes: number): string {
@@ -20,9 +24,26 @@ function formatSize(bytes: number): string {
 export default function DocumentVaultScreen() {
   const { width } = useWindowDimensions()
   const wide = width >= 640
-  const [files, setFiles] = useState<DocumentFile[]>(seedFiles)
+  const [files, setFiles] = useState<DocumentFile[]>([])
   const [picked, setPicked] = useState<DocumentPicker.DocumentPickerAsset | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<DocumentFile | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    api.bankFiles().then(
+      (response) => {
+        if (!cancelled) setFiles(response.data.map(mapBankFile))
+      },
+      (error) => {
+        if (!cancelled) setNotice(errorMessage(error))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const pick = async () => {
     const result = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true })
@@ -32,15 +53,50 @@ export default function DocumentVaultScreen() {
     }
   }
 
-  const upload = () => {
+  const upload = async () => {
     if (!picked) return
-    const nextId = files.length ? Math.max(...files.map((file) => file.id)) + 1 : 1
-    setFiles((prev) => [
-      { id: nextId, name: picked.name, size: picked.size ?? 0, uploadedAt: new Date().toISOString().slice(0, 10) },
-      ...prev,
-    ])
-    setNotice(`${picked.name} diunggah ke Document Vault.`)
-    setPicked(null)
+    setUploading(true)
+    try {
+      const form = new FormData()
+      if (picked.file) {
+        form.append('file', picked.file)
+      } else {
+        form.append('file', {
+          uri: picked.uri,
+          name: picked.name,
+          type: picked.mimeType ?? 'application/octet-stream',
+        } as unknown as Blob)
+      }
+      const response = await api.uploadBankFile(form)
+      setFiles((prev) => [
+        {
+          id: response.data.id,
+          name: response.data.filename,
+          size: picked.size ?? 0,
+          uploadedAt: new Date().toISOString().slice(0, 10),
+        },
+        ...prev,
+      ])
+      setNotice(`${response.data.filename} diunggah ke Document Vault.`)
+      setPicked(null)
+    } catch (error) {
+      setNotice(errorMessage(error))
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const remove = async () => {
+    if (!deleteTarget) return
+    try {
+      await api.deleteBankFile(deleteTarget.id)
+      setFiles((prev) => prev.filter((file) => file.id !== deleteTarget.id))
+      setNotice(`${deleteTarget.name} dihapus dari Document Vault.`)
+    } catch (error) {
+      setNotice(errorMessage(error))
+    } finally {
+      setDeleteTarget(null)
+    }
   }
 
   return (
@@ -70,7 +126,7 @@ export default function DocumentVaultScreen() {
               </Pressable>
               {picked ? <Text style={styles.pickedMeta}>{formatSize(picked.size ?? 0)}</Text> : null}
             </View>
-            <Button label="Upload" onPress={upload} disabled={!picked} />
+            <Button label="Upload" onPress={upload} disabled={!picked} loading={uploading} />
           </View>
         </Card>
 
@@ -92,11 +148,29 @@ export default function DocumentVaultScreen() {
                     {formatSize(file.size)} · {file.uploadedAt}
                   </Text>
                 </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Hapus file ${file.name}`}
+                  onPress={() => setDeleteTarget(file)}
+                  style={({ pressed }) => [styles.deleteButton, pressed ? styles.deletePressed : null]}
+                >
+                  <Trash2 size={15} color={colors.red600} />
+                </Pressable>
               </View>
             ))
           )}
         </Card>
       </ScrollView>
+
+      <ConfirmDialog
+        visible={deleteTarget !== null}
+        title="Hapus file?"
+        message={deleteTarget ? `File ${deleteTarget.name} akan dihapus dari Document Vault.` : ''}
+        confirmLabel="Hapus"
+        destructive
+        onConfirm={remove}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </SafeAreaView>
   )
 }
@@ -204,5 +278,15 @@ const styles = StyleSheet.create({
     fontFamily: fonts.mono,
     fontSize: 11,
     color: colors.slate500,
+  },
+  deleteButton: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  deletePressed: {
+    backgroundColor: colors.red50,
   },
 })

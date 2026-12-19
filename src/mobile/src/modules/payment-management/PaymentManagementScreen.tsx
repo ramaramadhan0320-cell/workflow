@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Check, Trash2 } from 'lucide-react-native'
@@ -8,23 +8,60 @@ import { CardHeader } from '../../components/CardHeader'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { DataTable } from '../../components/DataTable'
 import { TopBar } from '../../components/TopBar'
-import { paymentSlips as seedSlips, type PaymentSlip, type SlipStatus } from '../../data/mock'
+import { type PaymentSlip, type SlipStatus } from '../../data/mock'
+import { errorMessage } from '../../api/client'
+import { mapPaymentSlip } from '../../api/mappers'
+import { api } from '../../api/services'
 import { colors, fonts, radius, space } from '../../theme'
 
 const statusTone: Record<SlipStatus, BadgeTone> = {
   acc: 'online',
   submitted: 'pending',
   rejected: 'danger',
+  flushed: 'danger',
 }
 
 export default function PaymentManagementScreen() {
-  const [slips, setSlips] = useState<PaymentSlip[]>(seedSlips)
+  const [slips, setSlips] = useState<PaymentSlip[]>([])
   const [target, setTarget] = useState<PaymentSlip | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
-  const approve = (slip: PaymentSlip) => {
-    setSlips((prev) => prev.map((entry) => (entry.id === slip.id ? { ...entry, status: 'acc' } : entry)))
-    setNotice(`Slip ${slip.storageKey} disetujui.`)
+  useEffect(() => {
+    let cancelled = false
+    api.paymentSlips().then(
+      (response) => {
+        if (!cancelled) setSlips(response.data.map(mapPaymentSlip))
+      },
+      (error) => {
+        if (!cancelled) setNotice(errorMessage(error))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const approve = async (slip: PaymentSlip) => {
+    try {
+      await api.accSlip(slip.id)
+      setSlips((prev) => prev.map((entry) => (entry.id === slip.id ? { ...entry, status: 'acc' } : entry)))
+      setNotice(`Slip ${slip.storageKey} disetujui.`)
+    } catch (error) {
+      setNotice(errorMessage(error))
+    }
+  }
+
+  const flush = async () => {
+    if (!target) return
+    try {
+      await api.flushSlip(target.id)
+      setSlips((prev) => prev.filter((slip) => slip.id !== target.id))
+      setNotice(`Slip ${target.storageKey} di-flush.`)
+    } catch (error) {
+      setNotice(errorMessage(error))
+    } finally {
+      setTarget(null)
+    }
   }
 
   return (
@@ -63,7 +100,7 @@ export default function PaymentManagementScreen() {
                 header: 'Status',
                 width: 130,
                 mobile: 'badge',
-                render: (slip) => <Badge label={slip.status} tone={statusTone[slip.status]} />,
+                render: (slip) => <Badge label={slip.status} tone={statusTone[slip.status] ?? 'neutral'} />,
               },
               {
                 key: 'actions',
@@ -109,10 +146,7 @@ export default function PaymentManagementScreen() {
         message={target ? `Slip ${target.storageKey} akan dihapus dari antrean verifikasi.` : ''}
         confirmLabel="Flush"
         destructive
-        onConfirm={() => {
-          if (target) setSlips((prev) => prev.filter((slip) => slip.id !== target.id))
-          setTarget(null)
-        }}
+        onConfirm={flush}
         onCancel={() => setTarget(null)}
       />
     </SafeAreaView>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { CheckCircle2, ChevronDown, QrCode, Trash2, X } from 'lucide-react-native'
@@ -12,8 +12,11 @@ import { Field } from '../../components/Field'
 import { OptionSheet } from '../../components/OptionSheet'
 import { QrDialog } from '../../components/QrDialog'
 import { TopBar } from '../../components/TopBar'
-import { roleUsers as seedUsers, type RoleUser, type UserRole } from '../../data/mock'
+import { type RoleUser, type UserRole } from '../../data/mock'
 import { useAuth } from '../../auth/AuthContext'
+import { errorMessage } from '../../api/client'
+import { mapRoleUser } from '../../api/mappers'
+import { api } from '../../api/services'
 import { qrPayload } from '../../utils/qr'
 import { colors, fonts, radius, space } from '../../theme'
 
@@ -23,7 +26,7 @@ export default function UsersRolesScreen() {
   const { user: sessionUser } = useAuth()
   const { width } = useWindowDimensions()
   const fieldBasis = width >= 1024 ? '15%' : width >= 640 ? '31%' : '100%'
-  const [users, setUsers] = useState<RoleUser[]>(seedUsers)
+  const [users, setUsers] = useState<RoleUser[]>([])
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [salary, setSalary] = useState('')
@@ -35,7 +38,22 @@ export default function UsersRolesScreen() {
   const [qrTarget, setQrTarget] = useState<RoleUser | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<RoleUser | null>(null)
 
-  const addUser = () => {
+  useEffect(() => {
+    let cancelled = false
+    api.roleUsers().then(
+      (response) => {
+        if (!cancelled) setUsers(response.data.map(mapRoleUser))
+      },
+      (error) => {
+        if (!cancelled) setNotice(errorMessage(error))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const addUser = async () => {
     const nextErrors: typeof errors = {}
     const trimmed = username.trim()
     if (!trimmed) nextErrors.username = 'Username wajib diisi.'
@@ -47,31 +65,36 @@ export default function UsersRolesScreen() {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-    const nextId = users.length ? Math.max(...users.map((entry) => entry.id)) + 1 : 1
-    setUsers((prev) => [
-      ...prev,
-      {
-        id: nextId,
+    try {
+      const response = await api.createRoleUser({
         username: trimmed,
-        // The reference form has no email field, so the directory email is derived.
-        email: `${trimmed.toLowerCase()}@workflow.local`,
-        role,
-        baseSalary: parsedSalary,
-        rfid: rfid.trim(),
-        initials: trimmed.slice(0, 2).toUpperCase(),
-      },
-    ])
-    setUsername('')
-    setPassword('')
-    setSalary('')
-    setRfid('')
-    setNotice(`Pengguna ${trimmed} ditambahkan.`)
+        password,
+        role: role.toLowerCase(),
+        gaji_total: parsedSalary,
+        rfid_id: rfid.trim() || undefined,
+      })
+      const created = mapRoleUser(response.data)
+      setUsers((prev) => [...prev, created])
+      setUsername('')
+      setPassword('')
+      setSalary('')
+      setRfid('')
+      setNotice(`Pengguna ${created.username} ditambahkan.`)
+    } catch (error) {
+      setNotice(errorMessage(error))
+    }
   }
 
-  const switchRole = (target: RoleUser) => {
+  const switchRole = async (target: RoleUser) => {
     const nextRole: UserRole = target.role === 'Admin' ? 'Karyawan' : 'Admin'
-    setUsers((prev) => prev.map((entry) => (entry.id === target.id ? { ...entry, role: nextRole } : entry)))
-    setNotice(`Role ${target.username} diubah ke ${nextRole}.`)
+    try {
+      const response = await api.updateRoleUser(target.id, { role: nextRole.toLowerCase() })
+      const updated = mapRoleUser(response.data)
+      setUsers((prev) => prev.map((entry) => (entry.id === target.id ? updated : entry)))
+      setNotice(`Role ${target.username} diubah ke ${updated.role}.`)
+    } catch (error) {
+      setNotice(errorMessage(error))
+    }
   }
 
   const requestDelete = (target: RoleUser) => {
@@ -274,9 +297,17 @@ export default function UsersRolesScreen() {
         message={deleteTarget ? `Akun ${deleteTarget.username} akan dihapus dari direktori.` : ''}
         confirmLabel="Hapus"
         destructive
-        onConfirm={() => {
-          if (deleteTarget) setUsers((prev) => prev.filter((entry) => entry.id !== deleteTarget.id))
-          setDeleteTarget(null)
+        onConfirm={async () => {
+          if (!deleteTarget) return
+          try {
+            await api.deleteRoleUser(deleteTarget.id)
+            setUsers((prev) => prev.filter((entry) => entry.id !== deleteTarget.id))
+            setNotice(`Pengguna ${deleteTarget.username} dihapus.`)
+          } catch (error) {
+            setNotice(errorMessage(error))
+          } finally {
+            setDeleteTarget(null)
+          }
         }}
         onCancel={() => setDeleteTarget(null)}
       />

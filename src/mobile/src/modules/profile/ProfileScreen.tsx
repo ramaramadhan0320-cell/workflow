@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { ChevronDown } from 'lucide-react-native'
@@ -12,7 +12,8 @@ import { TopBar } from '../../components/TopBar'
 import { useAuth } from '../../auth/AuthContext'
 import { api } from '../../api/services'
 import { errorMessage } from '../../api/client'
-import { bankOptions, profileSeed } from '../../data/mock'
+import { mapProfile } from '../../api/mappers'
+import { bankOptions, type Profile } from '../../data/mock'
 import { qrPayload } from '../../utils/qr'
 import { colors, fonts, radius, space } from '../../theme'
 
@@ -20,7 +21,8 @@ export default function ProfileScreen() {
   const { user } = useAuth()
   const { width } = useWindowDimensions()
   const wide = width >= 1024
-  const [profile, setProfile] = useState(profileSeed)
+  const [profile, setProfile] = useState<Profile>({ email: '', address: '', bank: '', accountNumber: '' })
+  const [profileError, setProfileError] = useState<string | null>(null)
   const [bankSheet, setBankSheet] = useState(false)
   const [qrVisible, setQrVisible] = useState(false)
   const [emailError, setEmailError] = useState<string | null>(null)
@@ -30,7 +32,22 @@ export default function ProfileScreen() {
   const [pwError, setPwError] = useState<string | null>(null)
   const [pwNotice, setPwNotice] = useState<string | null>(null)
 
-  const saveProfile = () => {
+  useEffect(() => {
+    let cancelled = false
+    api.profile().then(
+      (response) => {
+        if (!cancelled) setProfile(mapProfile(response.data))
+      },
+      (error) => {
+        if (!cancelled) setProfileError(errorMessage(error))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const saveProfile = async () => {
     const email = profile.email.trim()
     if (email && !/^\S+@\S+\.\S+$/.test(email)) {
       setEmailError('Format email tidak valid.')
@@ -38,7 +55,20 @@ export default function ProfileScreen() {
       return
     }
     setEmailError(null)
-    setProfileNotice('Profil disimpan.')
+    try {
+      const response = await api.updateProfile({
+        email,
+        alamat: profile.address,
+        bank_tujuan: profile.bank,
+        nomor_rekening: profile.accountNumber,
+      })
+      setProfile(mapProfile(response.data))
+      setProfileError(null)
+      setProfileNotice('Profil disimpan.')
+    } catch (error) {
+      setProfileError(errorMessage(error))
+      setProfileNotice(null)
+    }
   }
 
   const updatePassword = async () => {
@@ -117,6 +147,11 @@ export default function ProfileScreen() {
             placeholder="Nomor Rekening / HP"
             keyboardType="number-pad"
           />
+          {profileError ? (
+            <Text style={styles.errorText} accessibilityRole="alert">
+              {profileError}
+            </Text>
+          ) : null}
           {profileNotice ? (
             <Text style={styles.successText} accessibilityRole="alert">
               {profileNotice}
@@ -262,6 +297,11 @@ const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.emerald700,
+  },
+  errorText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.red600,
   },
   buttonRow: {
     flexDirection: 'row',

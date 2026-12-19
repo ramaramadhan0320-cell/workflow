@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { FileDown, Trash2 } from 'lucide-react-native'
@@ -11,26 +11,49 @@ import { DataTable } from '../../components/DataTable'
 import { Field } from '../../components/Field'
 import { MetricCard } from '../../components/MetricCard'
 import { TopBar } from '../../components/TopBar'
-import {
-  financialOpeningBalance,
-  ledgerEntries as seedEntries,
-  manpowerSummary,
-  type LedgerEntry,
-  type LedgerType,
-} from '../../data/mock'
+import { type LedgerEntry, type LedgerType } from '../../data/mock'
+import { errorMessage } from '../../api/client'
+import { mapReport } from '../../api/mappers'
+import { api } from '../../api/services'
 import { formatRupiah } from '../../utils/currency'
 import { exportSpreadsheet } from '../../utils/exportSpreadsheet'
 import type { CellValue } from '../../utils/xlsx'
 import { colors, fonts, radius, space } from '../../theme'
 
 export default function FinancialReportScreen() {
-  const [entries, setEntries] = useState<LedgerEntry[]>(seedEntries)
+  const [entries, setEntries] = useState<LedgerEntry[]>([])
+  const [openingBalance, setOpeningBalance] = useState(0)
+  const [manpower, setManpower] = useState({ total: 0, present: 0, sickOrLeave: 0, notCheckedIn: 0 })
   const [name, setName] = useState('')
   const [amount, setAmount] = useState('')
   const [type, setType] = useState<LedgerType>('Pengeluaran')
   const [errors, setErrors] = useState<{ name?: string; amount?: string }>({})
   const [target, setTarget] = useState<LedgerEntry | null>(null)
   const [exportNotice, setExportNotice] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    api.reportSummary().then(
+      (response) => {
+        if (cancelled) return
+        setEntries(response.data.reports.map(mapReport))
+        setOpeningBalance(response.data.modal_awal)
+        setManpower({
+          total: response.data.manpower.total,
+          present: response.data.manpower.present,
+          sickOrLeave: response.data.manpower.sick_or_leave,
+          notCheckedIn: response.data.manpower.not_checked_in,
+        })
+      },
+      (error) => {
+        if (!cancelled) setNotice(errorMessage(error))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const today = new Date().toISOString().slice(0, 10)
   const { width } = useWindowDimensions()
@@ -38,19 +61,19 @@ export default function FinancialReportScreen() {
   const fieldBasis = width >= 640 ? '23%' : '100%'
   const income = entries.filter((entry) => entry.type === 'Pemasukan').reduce((sum, entry) => sum + entry.amount, 0)
   const expense = entries.filter((entry) => entry.type === 'Pengeluaran').reduce((sum, entry) => sum + entry.amount, 0)
-  const balance = financialOpeningBalance + income - expense
+  const balance = openingBalance + income - expense
 
   const downloadReport = async () => {
     const rows: CellValue[][] = [
       ['Laporan Keuangan Harian', today],
       [],
-      ['Modal Awal', financialOpeningBalance],
+      ['Modal Awal', openingBalance],
       ['Uang Masuk', income],
       ['Uang Keluar', expense],
       ['Balance Hari Ini', balance],
       [],
       ['Manpower', 'Total', 'Hadir', 'Sakit/Izin', 'Belum Absen'],
-      ['', manpowerSummary.total, manpowerSummary.present, manpowerSummary.sickOrLeave, manpowerSummary.notCheckedIn],
+      ['', manpower.total, manpower.present, manpower.sickOrLeave, manpower.notCheckedIn],
       [],
       ['Transaksi', 'Tipe', 'Nominal'],
       ...entries.map((entry) => [entry.name, entry.type, entry.amount] as CellValue[]),
@@ -59,7 +82,7 @@ export default function FinancialReportScreen() {
     if (outcome === 'unavailable') setExportNotice('Berbagi file tidak tersedia di perangkat ini.')
   }
 
-  const save = () => {
+  const save = async () => {
     const nextErrors: typeof errors = {}
     const parsedAmount = Number(amount)
     if (!name.trim()) nextErrors.name = 'Nama transaksi wajib diisi.'
@@ -67,10 +90,19 @@ export default function FinancialReportScreen() {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-    const nextId = entries.length ? Math.max(...entries.map((entry) => entry.id)) + 1 : 1
-    setEntries((prev) => [{ id: nextId, name: name.trim(), type, amount: parsedAmount }, ...prev])
-    setName('')
-    setAmount('')
+    try {
+      const response = await api.addTransaction({
+        nama_transaksi: name.trim(),
+        harga: type === 'Pengeluaran' ? parsedAmount : 0,
+        harga_masuk: type === 'Pemasukan' ? parsedAmount : 0,
+        tipe_transaksi: type.toLowerCase(),
+      })
+      setEntries((prev) => [mapReport(response.data), ...prev])
+      setName('')
+      setAmount('')
+    } catch (error) {
+      setNotice(errorMessage(error))
+    }
   }
 
   return (
@@ -84,10 +116,10 @@ export default function FinancialReportScreen() {
         <View style={styles.manpowerBar}>
           <Text style={styles.manpowerText}>
             Manpower ({today}):{' '}
-            <Text style={styles.manpowerStrong}>{manpowerSummary.total}</Text> Total ·{' '}
-            <Text style={styles.manpowerPresent}>{manpowerSummary.present} Hadir</Text> ·{' '}
-            <Text style={styles.manpowerLeave}>{manpowerSummary.sickOrLeave} Sakit/Izin</Text> ·{' '}
-            <Text style={styles.manpowerAbsent}>{manpowerSummary.notCheckedIn} Belum Absen</Text>
+            <Text style={styles.manpowerStrong}>{manpower.total}</Text> Total ·{' '}
+            <Text style={styles.manpowerPresent}>{manpower.present} Hadir</Text> ·{' '}
+            <Text style={styles.manpowerLeave}>{manpower.sickOrLeave} Sakit/Izin</Text> ·{' '}
+            <Text style={styles.manpowerAbsent}>{manpower.notCheckedIn} Belum Absen</Text>
           </Text>
           <Pressable
             accessibilityRole="button"
@@ -100,9 +132,10 @@ export default function FinancialReportScreen() {
           </Pressable>
         </View>
         {exportNotice ? <Text style={styles.exportNotice}>{exportNotice}</Text> : null}
+        {notice ? <Text style={styles.exportNotice}>{notice}</Text> : null}
 
         <View style={styles.metricGrid}>
-          <MetricCard label="Modal Awal" value={formatRupiah(financialOpeningBalance)} style={{ flexBasis: metricBasis }} />
+          <MetricCard label="Modal Awal" value={formatRupiah(openingBalance)} style={{ flexBasis: metricBasis }} />
           <MetricCard label="Uang Masuk" value={`+ ${formatRupiah(income)}`} tone="income" style={{ flexBasis: metricBasis }} />
           <MetricCard label="Uang Keluar" value={`- ${formatRupiah(expense)}`} tone="expense" style={{ flexBasis: metricBasis }} />
           <MetricCard label="Balance Hari Ini" value={formatRupiah(balance)} style={{ flexBasis: metricBasis }} />
@@ -233,9 +266,16 @@ export default function FinancialReportScreen() {
         message={target ? `Transaksi "${target.name}" akan dihapus dari ledger.` : ''}
         confirmLabel="Hapus"
         destructive
-        onConfirm={() => {
-          if (target) setEntries((prev) => prev.filter((entry) => entry.id !== target.id))
-          setTarget(null)
+        onConfirm={async () => {
+          if (!target) return
+          try {
+            await api.deleteTransaction(target.id)
+            setEntries((prev) => prev.filter((entry) => entry.id !== target.id))
+          } catch (error) {
+            setNotice(errorMessage(error))
+          } finally {
+            setTarget(null)
+          }
         }}
         onCancel={() => setTarget(null)}
       />

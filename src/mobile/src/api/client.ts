@@ -57,6 +57,30 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   return payload as T
 }
 
+// Multipart uploads (bank files) need the platform to set the boundary, so no
+// Content-Type header is passed here.
+export async function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      },
+      body: formData,
+    })
+  } catch {
+    throw new ApiError('Tidak bisa terhubung ke server. Periksa koneksi dan alamat API.', 0)
+  }
+
+  const payload = await response.json().catch(() => null)
+  if (!response.ok) {
+    throw new ApiError(payload?.message ?? `Permintaan gagal (${response.status})`, response.status)
+  }
+  return payload as T
+}
+
 export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Terjadi kesalahan.'
 }

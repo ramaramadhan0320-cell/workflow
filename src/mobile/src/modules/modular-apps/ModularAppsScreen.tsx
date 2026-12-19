@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Linking, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { ExternalLink, Trash2 } from 'lucide-react-native'
@@ -9,28 +9,38 @@ import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { DataTable } from '../../components/DataTable'
 import { Field } from '../../components/Field'
 import { TopBar } from '../../components/TopBar'
-import { modularApps as seedApps, type ModularApp } from '../../data/mock'
+import { type ModularApp } from '../../data/mock'
+import { errorMessage } from '../../api/client'
+import { mapModule } from '../../api/mappers'
+import { api } from '../../api/services'
 import { colors, fonts, radius, space } from '../../theme'
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-}
 
 export default function ModularAppsScreen() {
   const { width } = useWindowDimensions()
   const fieldBasis = width >= 640 ? '31%' : '100%'
-  const [apps, setApps] = useState<ModularApp[]>(seedApps)
+  const [apps, setApps] = useState<ModularApp[]>([])
   const [name, setName] = useState('')
   const [targetUrl, setTargetUrl] = useState('')
   const [errors, setErrors] = useState<{ name?: string; targetUrl?: string }>({})
   const [deleteTarget, setDeleteTarget] = useState<ModularApp | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
-  const addApp = () => {
+  useEffect(() => {
+    let cancelled = false
+    api.modules().then(
+      (response) => {
+        if (!cancelled) setApps(response.data.map(mapModule))
+      },
+      (error) => {
+        if (!cancelled) setNotice(errorMessage(error))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const addApp = async () => {
     const nextErrors: typeof errors = {}
     if (!name.trim()) nextErrors.name = 'Nama modul wajib diisi.'
     if (!/^https?:\/\/\S+$/i.test(targetUrl.trim()))
@@ -38,16 +48,15 @@ export default function ModularAppsScreen() {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-    const nextId = apps.length ? Math.max(...apps.map((app) => app.id)) + 1 : 1
-    // The backend route scheme is not visible from the reference, so the
-    // route is derived from the name until the API defines it.
-    setApps((prev) => [
-      { id: nextId, name: name.trim(), route: `/${slugify(name)}`, targetUrl: targetUrl.trim() },
-      ...prev,
-    ])
-    setName('')
-    setTargetUrl('')
-    setNotice('Modul modular ditambahkan.')
+    try {
+      const response = await api.createModule(name.trim(), targetUrl.trim())
+      setApps((prev) => [mapModule(response.data), ...prev])
+      setName('')
+      setTargetUrl('')
+      setNotice('Modul modular ditambahkan.')
+    } catch (error) {
+      setNotice(errorMessage(error))
+    }
   }
 
   const openApp = async (app: ModularApp) => {
@@ -176,9 +185,17 @@ export default function ModularAppsScreen() {
         message={deleteTarget ? `Modul ${deleteTarget.name} akan dihapus.` : ''}
         confirmLabel="Hapus"
         destructive
-        onConfirm={() => {
-          if (deleteTarget) setApps((prev) => prev.filter((app) => app.id !== deleteTarget.id))
-          setDeleteTarget(null)
+        onConfirm={async () => {
+          if (!deleteTarget) return
+          try {
+            await api.deleteModule(deleteTarget.id)
+            setApps((prev) => prev.filter((app) => app.id !== deleteTarget.id))
+            setNotice(`Modul ${deleteTarget.name} dihapus.`)
+          } catch (error) {
+            setNotice(errorMessage(error))
+          } finally {
+            setDeleteTarget(null)
+          }
         }}
         onCancel={() => setDeleteTarget(null)}
       />

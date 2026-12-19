@@ -49,7 +49,7 @@ export interface PayrollSummary {
   izinDays: number
 }
 
-export type SlipStatus = 'submitted' | 'acc' | 'rejected'
+export type SlipStatus = 'submitted' | 'acc' | 'rejected' | 'flushed'
 
 export interface PaymentSlip {
   id: number
