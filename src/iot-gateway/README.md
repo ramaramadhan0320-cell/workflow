@@ -26,3 +26,21 @@ $env:GOOS="linux"; $env:GOARCH="amd64"; $env:CGO_ENABLED="0"; go build -ldflags=
 - `GET /health`
 - `POST /ingest/{adapter}/{device_id}` — Uplink from local LAN IoT device (`rfid`, `color_sensor`, `relay`) -> ERP Server
 - `POST /command` — Downlink from ERP Server -> local LAN IoT device
+
+## Struktur & Menambah Alat Baru
+
+```text
+src/iot-gateway/
++-- main.go              # setup server + import tiap alat
++-- devices.json         # daftar perangkat (dibaca dinamis)
++-- core/                # tipe standar, interface Device, logika bersama
++-- devices/
+    +-- rfid/            # 1 folder = 1 tipe alat (translator + API handler + test)
+    +-- colorsensor/
+    +-- relay/
+```
+
+Tambah alat baru:
+1. Buat folder `devices/<nama>/<nama>.go` (package `<nama>`), implement interface `core.Device`, dan panggil `core.Register(Device{})` di `init()`.
+2. Tambah 1 baris import `_ "workflow/iot-gateway/devices/<nama>"` di `main.go`.
+3. Daftarkan perangkatnya di `devices.json`.
