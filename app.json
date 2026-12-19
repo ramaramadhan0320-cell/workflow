@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "workflow-mobile",
+    "name": "Workflow ERP",
     "slug": "workflow-mobile",
+    "scheme": "workflow",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,7 +20,12 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
+      "bundler": "metro",
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sharing"
+    ]
   }
 }
