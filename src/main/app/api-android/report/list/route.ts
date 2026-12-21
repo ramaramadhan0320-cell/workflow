@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAuthFromRequest } from "@/lib/request-auth";
+import { getAuthFromRequest, isAdmin, unauthorized } from "@/lib/request-auth";
 
 export async function GET(req: NextRequest) {
   const auth = await getAuthFromRequest(req);
-  if (!auth) return NextResponse.json({ status: 401, message: "Unauthorized" }, { status: 401 });
+  if (!auth) return unauthorized();
 
-  const reports = await prisma.report.findMany({ orderBy: { id: "desc" }, take: 100 });
+  const where = isAdmin(auth) ? {} : { user_id: Number(auth.sub) };
+  const reports = await prisma.report.findMany({ where, orderBy: { id: "desc" }, take: 100 });
   return NextResponse.json({ status: 200, data: reports });
 }

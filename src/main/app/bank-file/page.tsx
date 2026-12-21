@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAuthFromRequest } from "@/lib/request-auth";
+import { getAuthFromRequest, isAdmin } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +9,8 @@ export default async function BankFilePage() {
   const auth = await getAuthFromRequest();
   if (!auth) redirect("/login");
 
-  const files = await prisma.bankFile.findMany({ orderBy: { created_at: "desc" }, take: 50 }).catch(() => []);
+  const where = isAdmin(auth) ? {} : { uploaded_by: Number(auth.sub) };
+  const files = await prisma.bankFile.findMany({ where, orderBy: { created_at: "desc" }, take: 50 }).catch(() => []);
 
   return (
     <AppShell username={auth.username} role={auth.role} title="Document Vault" subtitle={`${files.length} files`}>

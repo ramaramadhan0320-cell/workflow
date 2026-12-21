@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAuthFromRequest } from "@/lib/request-auth";
+import { getAuthFromRequest, isAdmin, unauthorized } from "@/lib/request-auth";
 
 export async function GET(req: NextRequest) {
   const auth = await getAuthFromRequest(req);
-  if (!auth) return NextResponse.json({ status: 401, message: "Unauthorized" }, { status: 401 });
+  if (!auth) return unauthorized();
 
-  const files = await prisma.bankFile.findMany({ orderBy: { created_at: "desc" }, take: 100 });
+  const where = isAdmin(auth) ? {} : { uploaded_by: Number(auth.sub) };
+  const files = await prisma.bankFile.findMany({ where, orderBy: { created_at: "desc" }, take: 100 });
   return NextResponse.json({
     status: 200,
     data: files.map((f) => ({

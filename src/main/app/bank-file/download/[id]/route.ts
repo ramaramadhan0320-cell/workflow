@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAuthFromRequest } from "@/lib/request-auth";
+import { canAccessOwnedRecord, forbidden, getAuthFromRequest, unauthorized } from "@/lib/request-auth";
 import { storageGet, storageSignedUrl } from "@/lib/storage";
 
 export async function GET(
@@ -8,11 +8,12 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await getAuthFromRequest(req);
-  if (!auth) return NextResponse.json({ status: 401, message: "Unauthorized" }, { status: 401 });
+  if (!auth) return unauthorized();
 
   const { id } = await params;
   const record = await prisma.bankFile.findUnique({ where: { id: Number(id) } });
   if (!record) return NextResponse.json({ status: 404, message: "File tidak ditemukan" }, { status: 404 });
+  if (!canAccessOwnedRecord(auth, record.uploaded_by)) return forbidden();
 
   const signed = await storageSignedUrl(record.storage_key, 300);
   if (signed) return NextResponse.redirect(signed);
@@ -24,7 +25,7 @@ export async function GET(
     status: 200,
     headers: {
       "Content-Type": record.mime_type || "application/octet-stream",
-      "Content-Disposition": `attachment; filename="${record.original_name}"`,
+      "Content-Disposition": `attachment; filename="${record.original_name.replace(/[^\x20-\x7E]/g, "_").replace(/["\\]/g, "_")}"; filename*=UTF-8''${encodeURIComponent(record.original_name)}`,
     },
   });
 }
