@@ -27,6 +27,16 @@ const STATUS_OPTIONS = [
   { value: "done", label: "Done" },
 ];
 
+// New tasks start before any work or payment happens, so only these make sense.
+const CREATE_STATUS_OPTIONS = STATUS_OPTIONS.filter((o) =>
+  ["pending", "payment_pending"].includes(o.value)
+);
+
+const PAY_STATUS_OPTIONS = [
+  { value: "paid", label: "Sudah dibayar" },
+  { value: "unpaid", label: "Belum dibayar" },
+];
+
 export function TaskCrudClient({
   initialTasks,
   isAdmin,
@@ -48,6 +58,8 @@ export function TaskCrudClient({
   const [payTask, setPayTask] = useState<TaskRow | null>(null);
   const [payAmount, setPayAmount] = useState("");
   const [payMethod, setPayMethod] = useState("transfer");
+  const [payStatus, setPayStatus] = useState("paid");
+  const [payDate, setPayDate] = useState(() => new Date().toISOString().slice(0, 10));
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -107,7 +119,13 @@ export function TaskCrudClient({
       const res = await fetch("/payment/store", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ task_id: payTask.id, amount, payment_method: payMethod, status: "paid" }),
+        body: JSON.stringify({
+          task_id: payTask.id,
+          amount,
+          payment_method: payMethod,
+          status: payStatus,
+          payment_date: payDate,
+        }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -165,7 +183,7 @@ export function TaskCrudClient({
               </div>
               <div className="space-y-1.5">
                 <Label>Status</Label>
-                <StatusSelect value={status} options={STATUS_OPTIONS} onChange={setStatus} />
+                <StatusSelect value={status} options={CREATE_STATUS_OPTIONS} onChange={setStatus} />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="task-date">Date In Task</Label>
@@ -270,6 +288,8 @@ export function TaskCrudClient({
                             setPayTask(t);
                             setPayAmount("");
                             setPayMethod("transfer");
+                            setPayStatus("paid");
+                            setPayDate(new Date().toISOString().slice(0, 10));
                           }}
                           className="w-44 justify-start gap-1.5 text-xs"
                         >
@@ -324,7 +344,7 @@ export function TaskCrudClient({
             </div>
             <form onSubmit={handlePaySubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <Label>Nominal Pembayaran (Rp)</Label>
+                <Label>Total Dibayar (Rp)</Label>
                 <Input
                   type="number"
                   min="1"
@@ -347,12 +367,22 @@ export function TaskCrudClient({
                   onChange={setPayMethod}
                 />
               </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label>Status Pembayaran</Label>
+                  <StatusSelect value={payStatus} options={PAY_STATUS_OPTIONS} onChange={setPayStatus} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="pay-date">Tanggal Pembayaran</Label>
+                  <Input id="pay-date" type="date" value={payDate} onChange={(e) => setPayDate(e.target.value)} />
+                </div>
+              </div>
               <div className="flex justify-end gap-2 pt-2">
                 <Button type="button" variant="outline" size="sm" onClick={() => setPayTask(null)}>
                   Batal
                 </Button>
                 <Button type="submit" size="sm" disabled={busy}>
-                  {busy ? "Menyimpan..." : "Konfirmasi Lunas"}
+                  {busy ? "Menyimpan..." : payStatus === "paid" ? "Konfirmasi Lunas" : "Simpan Pembayaran"}
                 </Button>
               </div>
             </form>
