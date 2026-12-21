@@ -24,8 +24,11 @@ $env:GOOS="linux"; $env:GOARCH="amd64"; $env:CGO_ENABLED="0"; go build -ldflags=
 ## Endpoints
 
 - `GET /health`
-- `POST /ingest/{adapter}/{device_id}` — Uplink from local LAN IoT device (`rfid`, `color_sensor`, `relay`) -> ERP Server
-- `POST /command` — Downlink from ERP Server -> local LAN IoT device
+- `GET /devices` — Discovery for the ERP Server (`X-GATEWAY-TOKEN`)
+- `POST /ingest/{adapter}/{device_id}` — Uplink from local LAN IoT device (`rfid`, `color_sensor`, `relay`) -> ERP Server (`X-GATEWAY-TOKEN`)
+- `POST /command` — Downlink from ERP Server -> local LAN IoT device (`X-GATEWAY-TOKEN`)
+
+Every endpoint except `/health` requires the `X-GATEWAY-TOKEN` header. Auth fails closed: if `IOT_GATEWAY_TOKEN` is unset, all protected endpoints reject requests. Local IoT devices must send the same token when posting to `/ingest/...`.
 
 ## Struktur & Menambah Alat Baru
 

@@ -2,6 +2,7 @@ package core
 
 import (
 	"bytes"
+	"crypto/subtle"
 	"encoding/json"
 	"net/http"
 	"os"
@@ -49,14 +50,25 @@ func (gw *Gateway) FindDevice(deviceID, adapter string) (*DeviceManifest, bool) 
 	return nil, false
 }
 
+// AuthOK checks the shared gateway token. It fails closed: an empty
+// IOT_GATEWAY_TOKEN disables every protected endpoint instead of opening them.
 func (gw *Gateway) AuthOK(r *http.Request) bool {
-	return gw.Token == "" || r.Header.Get("X-GATEWAY-TOKEN") == gw.Token
+	if gw.Token == "" {
+		return false
+	}
+	got := r.Header.Get("X-GATEWAY-TOKEN")
+	return subtle.ConstantTimeCompare([]byte(got), []byte(gw.Token)) == 1
 }
 
 // IngestHandler is the shared uplink flow: validate device -> translate -> forward to ERP.
 // A device package mounts it on its own route, so each device keeps its own endpoint.
 func (gw *Gateway) IngestHandler(dev Device) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		if !gw.AuthOK(r) {
+			WriteJSON(w, http.StatusUnauthorized, map[string]any{"error": "invalid gateway token"})
+			return
+		}
+
 		deviceID := r.PathValue("device_id")
 		if _, ok := gw.FindDevice(deviceID, dev.Adapter()); !ok {
 			WriteJSON(w, http.StatusForbidden, map[string]any{"error": "unregistered device_id or mismatched adapter"})
