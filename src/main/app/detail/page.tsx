@@ -15,6 +15,7 @@ export default async function DetailTasksPage() {
     consumer: t.consumer,
     status: String(t.status),
     date_entry: t.date_entry ? t.date_entry.toISOString().slice(0, 10) : null,
+    image_key: t.image_key,
   }));
 
   return (

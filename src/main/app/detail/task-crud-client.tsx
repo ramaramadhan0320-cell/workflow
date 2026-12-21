@@ -16,6 +16,7 @@ export interface TaskRow {
   consumer: string | null;
   status: string;
   date_entry: string | null;
+  image_key?: string | null;
 }
 
 const STATUS_OPTIONS = [
@@ -36,6 +37,10 @@ export function TaskCrudClient({
   const router = useRouter();
   const [taskName, setTaskName] = useState("");
   const [consumer, setConsumer] = useState("");
+  const [status, setStatus] = useState("pending");
+  const [dateEntry, setDateEntry] = useState(() => new Date().toISOString().slice(0, 10));
+  const [note, setNote] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -50,11 +55,15 @@ export function TaskCrudClient({
     setError("");
     setBusy(true);
     try {
-      const res = await fetch("/task/store", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ task_name: taskName, consumer }),
-      });
+      const form = new FormData();
+      form.append("task_name", taskName);
+      form.append("consumer", consumer);
+      form.append("status", status);
+      form.append("date_entry", dateEntry);
+      form.append("note", note);
+      if (imageFile) form.append("image", imageFile);
+
+      const res = await fetch("/task/store", { method: "POST", body: form });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         setError(data.message || "Gagal membuat task");
@@ -62,6 +71,10 @@ export function TaskCrudClient({
       }
       setTaskName("");
       setConsumer("");
+      setStatus("pending");
+      setDateEntry(new Date().toISOString().slice(0, 10));
+      setNote("");
+      setImageFile(null);
       router.refresh();
     } finally {
       setBusy(false);
@@ -130,12 +143,69 @@ export function TaskCrudClient({
             <CardTitle className="text-sm font-semibold">Tambah Task Baru</CardTitle>
           </CardHeader>
           <CardContent className="pt-4">
-            <form onSubmit={handleCreate} className="flex flex-col gap-3 sm:flex-row">
-              <Input placeholder="Nama task..." value={taskName} onChange={(e) => setTaskName(e.target.value)} required />
-              <Input placeholder="Consumer / Klien (opsional)" value={consumer} onChange={(e) => setConsumer(e.target.value)} />
-              <Button type="submit" disabled={busy} className="shrink-0 gap-1.5">
-                <Plus className="h-4 w-4" /> Tambah
-              </Button>
+            <form onSubmit={handleCreate} className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="task-name">Nama Pesanan</Label>
+                <Input
+                  id="task-name"
+                  placeholder="Nama pesanan..."
+                  value={taskName}
+                  onChange={(e) => setTaskName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="task-consumer">Nama Customer</Label>
+                <Input
+                  id="task-consumer"
+                  placeholder="Nama customer (opsional)"
+                  value={consumer}
+                  onChange={(e) => setConsumer(e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Status</Label>
+                <StatusSelect value={status} options={STATUS_OPTIONS} onChange={setStatus} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="task-date">Date In Task</Label>
+                <Input
+                  id="task-date"
+                  type="date"
+                  value={dateEntry}
+                  onChange={(e) => setDateEntry(e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label htmlFor="task-note">Note</Label>
+                <textarea
+                  id="task-note"
+                  rows={2}
+                  placeholder="Catatan task..."
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-2xs outline-none placeholder:text-slate-400 focus:border-slate-300 focus:ring-2 focus:ring-slate-200"
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label htmlFor="task-image">Upload Image</Label>
+                <Input
+                  id="task-image"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
+                />
+                {imageFile ? (
+                  <p className="text-xs text-slate-500">
+                    {imageFile.name} · {Math.max(1, Math.round(imageFile.size / 1024))} KB
+                  </p>
+                ) : null}
+              </div>
+              <div className="sm:col-span-2">
+                <Button type="submit" disabled={busy} className="shrink-0 gap-1.5">
+                  <Plus className="h-4 w-4" /> {busy ? "Menyimpan..." : "Tambah Task"}
+                </Button>
+              </div>
             </form>
           </CardContent>
         </Card>
@@ -153,6 +223,7 @@ export function TaskCrudClient({
                 <th className="px-5 py-3">Task Name</th>
                 <th className="px-5 py-3">Consumer</th>
                 <th className="px-5 py-3">Entry Date</th>
+                <th className="px-5 py-3">Image</th>
                 <th className="px-5 py-3">Status</th>
                 {isAdmin && <th className="px-5 py-3 text-right">Actions</th>}
               </tr>
@@ -164,6 +235,20 @@ export function TaskCrudClient({
                   <td className="px-5 py-3 font-medium text-slate-900">{t.task_name}</td>
                   <td className="px-5 py-3 text-slate-600">{t.consumer ?? "-"}</td>
                   <td className="px-5 py-3 text-slate-600">{t.date_entry ?? "-"}</td>
+                  <td className="px-5 py-3">
+                    {t.image_key ? (
+                      <a
+                        href={`/task/image/${t.id}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-medium text-blue-600 hover:underline"
+                      >
+                        Lihat
+                      </a>
+                    ) : (
+                      <span className="text-slate-400">-</span>
+                    )}
+                  </td>
                   <td className="px-5 py-3">
                     {isAdmin ? (
                       <StatusSelect
@@ -205,7 +290,7 @@ export function TaskCrudClient({
               ))}
               {initialTasks.length === 0 && (
                 <tr>
-                  <td colSpan={isAdmin ? 6 : 5} className="px-5 py-10 text-center text-slate-500">Belum ada data task.</td>
+                  <td colSpan={isAdmin ? 7 : 6} className="px-5 py-10 text-center text-slate-500">Belum ada data task.</td>
                 </tr>
               )}
             </tbody>
