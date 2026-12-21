@@ -28,7 +28,7 @@ npx prisma db push
 # Generate Prisma Client
 npx prisma generate
 
-# Seed akun default admin (admin / admin123)
+# Seed akun default admin (admin / admin123; set ADMIN_PASSWORD untuk mengganti)
 npm run seed
 
 # Buka Prisma Studio
