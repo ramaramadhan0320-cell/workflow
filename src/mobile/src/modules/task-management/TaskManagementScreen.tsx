@@ -16,7 +16,10 @@ import { mapTask, taskStatusToApi } from '../../api/mappers'
 import { api } from '../../api/services'
 import { colors, fonts, radius, space } from '../../theme'
 
-type PendingAction = { kind: 'delete' | 'payment'; task: Task } | null
+type PendingAction = { kind: 'delete'; task: Task } | null
+
+const paymentMethods = ['transfer', 'cash', 'e-wallet'] as const
+type PaymentMethod = (typeof paymentMethods)[number]
 
 export default function TaskManagementScreen() {
   const { width } = useWindowDimensions()
@@ -28,6 +31,10 @@ export default function TaskManagementScreen() {
   const [notice, setNotice] = useState<string | null>(null)
   const [statusTarget, setStatusTarget] = useState<Task | null>(null)
   const [pendingAction, setPendingAction] = useState<PendingAction>(null)
+  const [paymentTarget, setPaymentTarget] = useState<Task | null>(null)
+  const [paymentAmount, setPaymentAmount] = useState('')
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('transfer')
+  const [methodSheet, setMethodSheet] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -75,21 +82,41 @@ export default function TaskManagementScreen() {
 
   const confirmAction = async () => {
     if (!pendingAction) return
-    if (pendingAction.kind === 'delete') {
-      try {
-        await api.deleteTask(pendingAction.task.id)
-        setTasks((prev) => prev.filter((task) => task.id !== pendingAction.task.id))
-        setNotice(`Task #${pendingAction.task.id} dihapus.`)
-      } catch (error) {
-        setNotice(errorMessage(error))
-      }
-    } else {
-      setTasks((prev) =>
-        prev.map((task) => (task.id === pendingAction.task.id ? { ...task, paymentConfirmed: true } : task)),
-      )
-      setNotice(`Pembayaran task #${pendingAction.task.id} dikonfirmasi.`)
+    try {
+      await api.deleteTask(pendingAction.task.id)
+      setTasks((prev) => prev.filter((task) => task.id !== pendingAction.task.id))
+      setNotice(`Task #${pendingAction.task.id} dihapus.`)
+    } catch (error) {
+      setNotice(errorMessage(error))
     }
     setPendingAction(null)
+  }
+
+  const submitPayment = async () => {
+    if (!paymentTarget) return
+    const amount = Number(paymentAmount)
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setNotice('Nominal pembayaran harus lebih dari 0.')
+      return
+    }
+    try {
+      const response = await api.storePayment({
+        task_id: paymentTarget.id,
+        amount,
+        payment_method: paymentMethod,
+        status: 'paid',
+      })
+      setTasks((prev) =>
+        prev.map((task) =>
+          task.id === paymentTarget.id ? { ...task, paymentConfirmed: true, status: 'Proses' } : task,
+        ),
+      )
+      setNotice(response.message ?? `Pembayaran task #${paymentTarget.id} tercatat.`)
+      setPaymentTarget(null)
+      setPaymentAmount('')
+    } catch (error) {
+      setNotice(errorMessage(error))
+    }
   }
 
   return (
@@ -146,6 +173,37 @@ export default function TaskManagementScreen() {
             <Button label="Tambah" onPress={addTask} />
           </View>
         </Card>
+
+        {paymentTarget ? (
+          <Card style={styles.formCard}>
+            <CardHeader title={`Konfirmasi Pembayaran Task #${paymentTarget.id}`} bleed />
+            <View style={[styles.formRow, wide ? styles.formRowWide : null]}>
+              <View style={styles.formField}>
+                <Field
+                  label="Nominal pembayaran"
+                  hideLabel
+                  value={paymentAmount}
+                  onChangeText={setPaymentAmount}
+                  placeholder="Nominal pembayaran..."
+                  keyboardType="numeric"
+                />
+              </View>
+              <View style={styles.formField}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Metode pembayaran, sekarang ${paymentMethod}`}
+                  onPress={() => setMethodSheet(true)}
+                  style={styles.statusButton}
+                >
+                  <Text style={styles.statusText}>{paymentMethod}</Text>
+                  <ChevronDown size={14} color={colors.slate400} />
+                </Pressable>
+              </View>
+              <Button label="Bayar" onPress={submitPayment} />
+              <Button label="Batal" variant="outline" onPress={() => setPaymentTarget(null)} />
+            </View>
+          </Card>
+        ) : null}
 
         <Card style={styles.listCard}>
           <CardHeader title={`All Tasks (${tasks.length})`} bleed={false} />
@@ -212,7 +270,10 @@ export default function TaskManagementScreen() {
                       accessibilityLabel={task.paymentConfirmed ? 'Pembayaran dikonfirmasi' : 'Konfirmasi Pembayaran'}
                       accessibilityState={{ disabled: Boolean(task.paymentConfirmed) }}
                       disabled={Boolean(task.paymentConfirmed)}
-                      onPress={() => setPendingAction({ kind: 'payment', task })}
+                      onPress={() => {
+                        setPaymentTarget(task)
+                        setPaymentAmount('')
+                      }}
                       style={({ pressed }) => [
                         styles.actionOutline,
                         pressed ? styles.actionPressed : null,
@@ -253,6 +314,18 @@ export default function TaskManagementScreen() {
           if (statusTarget) updateStatus(statusTarget.id, status)
         }}
         onClose={() => setStatusTarget(null)}
+      />
+
+      <OptionSheet
+        visible={methodSheet}
+        title="Metode pembayaran"
+        options={paymentMethods}
+        value={paymentMethod}
+        onSelect={(method) => {
+          setPaymentMethod(method)
+          setMethodSheet(false)
+        }}
+        onClose={() => setMethodSheet(false)}
       />
 
       <ConfirmDialog

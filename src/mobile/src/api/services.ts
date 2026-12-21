@@ -202,8 +202,7 @@ export const api = {
       method: 'POST',
     }),
 
-  tasks: () => apiRequest<ApiEnvelope<ApiTask[]>>('/api-android/task/list'),
-  createTask: (taskName: string, consumer: string) =>
+  tasks: () => apiRequest<ApiEnvelope<ApiTask[]>>('/api-android/task/list'),  createTask: (taskName: string, consumer: string) =>
     apiRequest<ApiEnvelope<ApiTask>>('/api-android/task/store', {
       method: 'POST',
       body: { task_name: taskName, consumer: consumer || undefined },
@@ -216,6 +215,11 @@ export const api = {
   deleteTask: (id: number) =>
     apiRequest<{ status: number; message?: string }>(`/api-android/task/delete/${id}`, {
       method: 'DELETE',
+    }),
+  storePayment: (data: { task_id: number; amount: number; payment_method: string; status: string }) =>
+    apiRequest<{ status: number; message?: string }>('/payment/store', {
+      method: 'POST',
+      body: data,
     }),
 
   warehouseItems: () => apiRequest<ApiEnvelope<ApiWarehouseItem[]>>('/api/v2/warehouse/items'),

@@ -9,7 +9,7 @@ import { useAuth } from '../../auth/AuthContext'
 import { colors } from '../../theme'
 
 export default function AppLayout() {
-  const { user } = useAuth()
+  const { user, initializing } = useAuth()
   const { width } = useWindowDimensions()
   const [collapsed, setCollapsed] = useState(false)
   const sidebar = useMemo(
@@ -17,6 +17,7 @@ export default function AppLayout() {
     [collapsed],
   )
 
+  if (initializing) return null
   if (!user) return <Redirect href="/login" />
 
   return (
