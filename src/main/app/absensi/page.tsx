@@ -3,6 +3,7 @@ import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
+import { ProfileSummaryCard } from "@/components/profile-summary-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AbsenActionClient } from "./absen-action-client";
 
@@ -14,9 +15,39 @@ export default async function AbsensiPage() {
     .findMany({ where: { user_id: Number(auth.sub) }, orderBy: { tanggal: "desc" }, take: 30 })
     .catch(() => []);
 
+  const me = await prisma.user
+    .findUnique({
+      where: { id: Number(auth.sub) },
+      select: {
+        username: true,
+        email: true,
+        alamat: true,
+        pendidikan_terakhir: true,
+        tempat_lahir: true,
+        tanggal_lahir: true,
+        tahun_mulai_bekerja: true,
+        avatar_key: true,
+        profile: true,
+      },
+    })
+    .catch(() => null);
+
   return (
     <AppShell username={auth.username} role={auth.role} title="Attendance" subtitle={`${records.length} logs`}>
       <div className="space-y-6">
+        <ProfileSummaryCard
+          profile={{
+            id: Number(auth.sub),
+            username: me?.username ?? auth.username,
+            email: me?.email ?? null,
+            alamat: me?.alamat ?? null,
+            pendidikan_terakhir: me?.pendidikan_terakhir ?? null,
+            tempat_lahir: me?.tempat_lahir ?? null,
+            tanggal_lahir: me?.tanggal_lahir ? me.tanggal_lahir.toISOString().slice(0, 10) : null,
+            tahun_mulai_bekerja: me?.tahun_mulai_bekerja ?? null,
+            photo_key: me?.avatar_key || me?.profile || null,
+          }}
+        />
         <AbsenActionClient />
         <Card className="gap-0 border-slate-200 py-0">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
