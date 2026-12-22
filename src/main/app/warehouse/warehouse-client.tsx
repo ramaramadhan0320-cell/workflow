@@ -6,6 +6,7 @@ import { Plus, Minus, Trash2, Pencil, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CollapsibleCard } from "@/components/collapsible-card";
 
 export interface WarehouseItemRow {
   id: number;
@@ -127,24 +128,19 @@ export function WarehouseClient({
       {error && <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
       {isAdmin && (
-        <Card className="border-slate-200">
-          <CardHeader className="border-b bg-slate-50/60 py-3.5">
-            <CardTitle className="text-sm font-semibold">+ Tambah Barang & Kode Warna Sensor IoT</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-4">
-            <form onSubmit={handleCreate} className="grid gap-3 sm:grid-cols-4">
-              <Input placeholder="Nama Barang (mis. Bahan Baku A1)" value={itemName} onChange={(e) => setItemName(e.target.value)} required />
-              <Input list="color-options" placeholder="Kode Warna (mis. hijau, ungu)" value={colorCode} onChange={(e) => setColorCode(e.target.value)} required />
-              <Input type="number" min="0" placeholder="Stok Awal" value={qty} onChange={(e) => setQty(e.target.value)} />
-              <Button type="submit" disabled={busy} className="gap-1.5">
-                <Plus className="h-4 w-4" /> + Barang
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
+        <CollapsibleCard title="+ Tambah Barang & Kode Warna Sensor IoT">
+          <form onSubmit={handleCreate} className="grid gap-3 sm:grid-cols-4">
+            <Input placeholder="Nama Barang (mis. Bahan Baku A1)" value={itemName} onChange={(e) => setItemName(e.target.value)} required />
+            <Input list="color-options" placeholder="Kode Warna (mis. hijau, ungu)" value={colorCode} onChange={(e) => setColorCode(e.target.value)} required />
+            <Input type="number" min="0" placeholder="Stok Awal" value={qty} onChange={(e) => setQty(e.target.value)} />
+            <Button type="submit" disabled={busy} className="gap-1.5">
+              <Plus className="h-4 w-4" /> + Barang
+            </Button>
+          </form>
+        </CollapsibleCard>
       )}
 
-      <Card className="border-slate-200">
+      <Card className="gap-0 border-slate-200 py-0">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Master Stok Gudang ({initialItems.length})</CardTitle>
         </CardHeader>

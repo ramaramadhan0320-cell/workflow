@@ -18,7 +18,7 @@ export default async function AbsensiPage() {
     <AppShell username={auth.username} role={auth.role} title="Attendance" subtitle={`${records.length} logs`}>
       <div className="space-y-6">
         <AbsenActionClient />
-        <Card className="border-slate-200">
+        <Card className="gap-0 border-slate-200 py-0">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Riwayat Kehadiran</CardTitle>
         </CardHeader>
