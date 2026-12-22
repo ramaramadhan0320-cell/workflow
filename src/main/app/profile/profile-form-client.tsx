@@ -53,6 +53,7 @@ export function ProfileFormClient({
   const [showQr, setShowQr] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
   const [email, setEmail] = useState(initial.email);
   const [alamat, setAlamat] = useState(initial.alamat);
   const [bank, setBank] = useState(initial.bank_tujuan);
@@ -64,6 +65,7 @@ export function ProfileFormClient({
   const [pwMsg, setPwMsg] = useState("");
 
   const photoKey = profile.avatar_key || profile.legacy_profile;
+  const showPhoto = Boolean(photoKey) && !photoFailed;
 
   async function handlePhoto(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -76,7 +78,10 @@ export function ProfileFormClient({
       const res = await fetch("/profile/photo", { method: "POST", body: form });
       const data = await res.json().catch(() => ({}));
       setProfileMsg(data.message || (res.ok ? "Foto profil diperbarui" : "Gagal mengunggah foto"));
-      if (res.ok) router.refresh();
+      if (res.ok) {
+        setPhotoFailed(false);
+        router.refresh();
+      }
     } finally {
       setPhotoBusy(false);
       e.target.value = "";
@@ -119,10 +124,11 @@ export function ProfileFormClient({
         </CardHeader>
         <CardContent className="flex flex-col gap-5 pt-5 sm:flex-row sm:items-start">
           <div className="flex flex-col items-center gap-2 sm:w-32 sm:shrink-0">
-            {photoKey ? (
+            {showPhoto ? (
               <img
-                src={`/profile/photo/${profile.id}?v=${encodeURIComponent(photoKey)}`}
+                src={`/profile/photo/${profile.id}?v=${encodeURIComponent(photoKey ?? "")}`}
                 alt={`Foto profil ${profile.username}`}
+                onError={() => setPhotoFailed(true)}
                 className="h-24 w-24 rounded-full border border-slate-200 object-cover"
               />
             ) : (
