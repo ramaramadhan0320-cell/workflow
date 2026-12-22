@@ -298,7 +298,13 @@ export function TaskCrudClient({
                     {isAdmin ? (
                       <StatusSelect
                         value={t.status}
-                        options={STATUS_OPTIONS}
+                        options={
+                          t.payment?.status === "paid"
+                            ? STATUS_OPTIONS
+                            : STATUS_OPTIONS.filter(
+                                (o) => ["pending", "payment_pending"].includes(o.value) || o.value === t.status
+                              )
+                        }
                         onChange={(val) => handleStatusChange(t.id, val)}
                       />
                     ) : (

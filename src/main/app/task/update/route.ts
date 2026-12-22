@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     const paidCount = await prisma.payment.count({ where: { task_id: id, status: "paid" } });
     if (!canTransitionTaskStatus(parsed, paidCount)) {
       return NextResponse.json(
-        { status: 400, message: "Pembayaran harus dikonfirmasi lunas (paid) sebelum masuk tahap proses" },
+        { status: 400, message: "Pembayaran harus dikonfirmasi lunas (paid) sebelum status proses, finishing, atau done" },
         { status: 400 }
       );
     }
