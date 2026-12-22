@@ -17,12 +17,18 @@ export default async function ReportPage() {
 
   const today = getJakartaDate();
   const dateLabel = today.toISOString().slice(0, 10);
+  const year = today.getUTCFullYear();
+  const yearStart = new Date(Date.UTC(year, 0, 1));
+  const yearEnd = new Date(Date.UTC(year + 1, 0, 1));
 
-  const [modalRow, reports, totalEmployees, attendanceToday] = await Promise.all([
+  const [modalRow, reports, totalEmployees, attendanceToday, yearReports] = await Promise.all([
     prisma.dailyModal.findUnique({ where: { tanggal: today } }).catch(() => null),
     prisma.report.findMany({ where: { tanggal_transaksi: today }, orderBy: { id: "desc" } }).catch(() => []),
     prisma.user.count({ where: { deleted_at: null } }).catch(() => 0),
     prisma.kehadiran.findMany({ where: { tanggal: today } }).catch(() => []),
+    prisma.report
+      .findMany({ where: { tanggal_transaksi: { gte: yearStart, lt: yearEnd } } })
+      .catch(() => []),
   ]);
 
   const summary = calculateDailyBalance(Number(modalRow?.modal_awal ?? 0), reports);
@@ -43,6 +49,20 @@ export default async function ReportPage() {
   const maxBar = Math.max(1, ...bars.map((b) => b.value));
   const tickCount = Math.min(maxBar, 5);
   const ticks = Array.from({ length: tickCount + 1 }, (_, i) => Math.round((maxBar * i) / tickCount)).reverse();
+
+  const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const monthlyFinance = Array.from({ length: 12 }, (_, i) => ({ month: i, masuk: 0, keluar: 0 }));
+  for (const r of yearReports) {
+    if (!r.tanggal_transaksi) continue;
+    const m = r.tanggal_transaksi.getUTCMonth();
+    monthlyFinance[m].masuk += Number(r.harga_masuk || 0);
+    monthlyFinance[m].keluar += Number(r.harga || 0);
+  }
+  const totalMasukYear = monthlyFinance.reduce((s, m) => s + m.masuk, 0);
+  const totalKeluarYear = monthlyFinance.reduce((s, m) => s + m.keluar, 0);
+  const maxFinance = Math.max(1, ...monthlyFinance.flatMap((m) => [m.masuk, m.keluar]));
+  const financeTicks = Array.from({ length: 5 }, (_, i) => Math.round((maxFinance * i) / 4)).reverse();
+  const compact = (n: number) => new Intl.NumberFormat("id-ID", { notation: "compact" }).format(n);
 
   return (
     <AppShell username={auth.username} role={auth.role} title="Financial Report (Harian)" subtitle={dateLabel}>
@@ -103,20 +123,63 @@ export default async function ReportPage() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Statistik Pendapatan</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">Rp {summary.balance.toLocaleString("id-ID")}</p>
-                <p className="text-xs text-slate-500">Balance hari ini (modal awal + masuk - keluar)</p>
+            <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Statistik Keuangan {year} (per bulan)
+                </p>
+                <div className="flex items-center gap-3 text-[10px] text-slate-500">
+                  <span className="flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-sm bg-emerald-500" /> Pemasukan
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-sm bg-red-500" /> Pengeluaran
+                  </span>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Pemasukan</p>
-                <p className="mt-1 text-lg font-bold text-emerald-700">+ Rp {summary.totalMasuk.toLocaleString("id-ID")}</p>
+              <div className="mt-3 flex gap-2">
+                <div
+                  className="flex w-10 flex-col justify-between text-right text-[10px] leading-none text-slate-400"
+                  style={{ height: 160 }}
+                >
+                  {financeTicks.map((n, i) => (
+                    <span key={`${n}-${i}`}>{compact(n)}</span>
+                  ))}
+                </div>
+                <div className="flex-1">
+                  <div
+                    className="flex items-end gap-1 border-b border-l border-slate-200 pl-2"
+                    style={{ height: 160 }}
+                  >
+                    {monthlyFinance.map((m) => (
+                      <div key={m.month} className="flex flex-1 items-end justify-center gap-0.5">
+                        <div
+                          className="w-1/2 max-w-4 rounded-t bg-emerald-500"
+                          title={`${MONTH_LABELS[m.month]} pemasukan: Rp ${m.masuk.toLocaleString("id-ID")}`}
+                          style={{ height: Math.max(2, Math.round((m.masuk / maxFinance) * 130)) }}
+                        />
+                        <div
+                          className="w-1/2 max-w-4 rounded-t bg-red-500"
+                          title={`${MONTH_LABELS[m.month]} pengeluaran: Rp ${m.keluar.toLocaleString("id-ID")}`}
+                          style={{ height: Math.max(2, Math.round((m.keluar / maxFinance) * 130)) }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-1 flex gap-1 pl-2">
+                    {MONTH_LABELS.map((label) => (
+                      <span key={label} className="flex-1 text-center text-[9px] text-slate-500">
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Pengeluaran</p>
-                <p className="mt-1 text-lg font-bold text-red-700">- Rp {summary.totalKeluar.toLocaleString("id-ID")}</p>
-              </div>
+              <p className="mt-2 text-xs text-slate-600">
+                Pemasukan setahun: Rp {totalMasukYear.toLocaleString("id-ID")} · Pengeluaran setahun: Rp{" "}
+                {totalKeluarYear.toLocaleString("id-ID")} · Saldo: Rp{" "}
+                {(totalMasukYear - totalKeluarYear).toLocaleString("id-ID")}
+              </p>
             </div>
 
             <a href={`/report/export?date=${dateLabel}`} className="inline-block">
