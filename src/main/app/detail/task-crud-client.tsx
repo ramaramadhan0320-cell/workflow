@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useRef, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Trash2, CreditCard, X } from "lucide-react";
+import { Plus, Trash2, CreditCard, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -67,6 +67,13 @@ export function TaskCrudClient({
   const [payDate, setPayDate] = useState(() => new Date().toISOString().slice(0, 10));
   const payLocked = payTask?.payment?.status === "paid";
   const [previewTask, setPreviewTask] = useState<TaskRow | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [formHover, setFormHover] = useState(false);
+  const showForm = formOpen || formHover;
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createPinned, setCreatePinned] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const showCreate = createOpen || createPinned;
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -94,6 +101,9 @@ export function TaskCrudClient({
       setDateEntry(new Date().toISOString().slice(0, 10));
       setNote("");
       setImageFile(null);
+      formRef.current?.reset();
+      setCreatePinned(false);
+      setCreateOpen(false);
       router.refresh();
     } finally {
       setBusy(false);
@@ -164,80 +174,101 @@ export function TaskCrudClient({
       {error && <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
       {isAdmin && (
-        <Card className="border-slate-200">
-          <CardHeader className="border-b bg-slate-50/60 py-3.5">
-            <CardTitle className="text-sm font-semibold">Tambah Task Baru</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-4">
-            <form onSubmit={handleCreate} className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="task-name">Nama Pesanan</Label>
-                <Input
-                  id="task-name"
-                  placeholder="Nama pesanan..."
-                  value={taskName}
-                  onChange={(e) => setTaskName(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="task-consumer">Nama Customer</Label>
-                <Input
-                  id="task-consumer"
-                  placeholder="Nama customer (opsional)"
-                  value={consumer}
-                  onChange={(e) => setConsumer(e.target.value)}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label>Status</Label>
-                <StatusSelect value={status} options={CREATE_STATUS_OPTIONS} onChange={setStatus} />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="task-date">Date In Task</Label>
-                <Input
-                  id="task-date"
-                  type="date"
-                  value={dateEntry}
-                  onChange={(e) => setDateEntry(e.target.value)}
-                />
-              </div>
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="task-note">Note</Label>
-                <textarea
-                  id="task-note"
-                  rows={2}
-                  placeholder="Catatan task..."
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-2xs outline-none placeholder:text-slate-400 focus:border-slate-300 focus:ring-2 focus:ring-slate-200"
-                />
-              </div>
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="task-image">Upload Image</Label>
-                <Input
-                  id="task-image"
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
-                />
-                {imageFile ? (
-                  <p className="text-xs text-slate-500">
-                    {imageFile.name} · {Math.max(1, Math.round(imageFile.size / 1024))} KB
-                  </p>
-                ) : null}
-              </div>
-              <div className="sm:col-span-2">
-                <Button type="submit" disabled={busy} className="shrink-0 gap-1.5">
-                  <Plus className="h-4 w-4" /> {busy ? "Menyimpan..." : "Tambah Task"}
-                </Button>
-              </div>
-            </form>
-          </CardContent>
+        <Card
+          className="gap-0 border-slate-200 py-0"
+          onMouseEnter={() => setFormHover(true)}
+          onMouseLeave={() => setFormHover(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setFormOpen((open) => !open)}
+            aria-expanded={showForm}
+            aria-controls="task-create-form"
+            className="flex w-full items-center justify-between border-b bg-slate-50/60 px-5 py-3.5 text-left transition hover:bg-slate-100/70"
+          >
+            <span className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <Plus className="h-4 w-4" /> Tambah Task Baru
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 text-slate-500 transition-transform duration-300 ${showForm ? "rotate-180" : ""}`}
+            />
+          </button>
+          <div
+            className={`grid transition-all duration-500 ease-out ${
+              showForm ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <div className="overflow-hidden">
+              <form id="task-create-form" onSubmit={handleCreate} className="grid gap-3 px-5 py-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="task-name">Nama Pesanan</Label>
+                  <Input
+                    id="task-name"
+                    placeholder="Nama pesanan..."
+                    value={taskName}
+                    onChange={(e) => setTaskName(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="task-consumer">Nama Customer</Label>
+                  <Input
+                    id="task-consumer"
+                    placeholder="Nama customer (opsional)"
+                    value={consumer}
+                    onChange={(e) => setConsumer(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label>Status</Label>
+                  <StatusSelect value={status} options={CREATE_STATUS_OPTIONS} onChange={setStatus} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="task-date">Date In Task</Label>
+                  <Input
+                    id="task-date"
+                    type="date"
+                    value={dateEntry}
+                    onChange={(e) => setDateEntry(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-1.5 sm:col-span-2">
+                  <Label htmlFor="task-note">Note</Label>
+                  <textarea
+                    id="task-note"
+                    rows={2}
+                    placeholder="Catatan task..."
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-2xs outline-none placeholder:text-slate-400 focus:border-slate-300 focus:ring-2 focus:ring-slate-200"
+                  />
+                </div>
+                <div className="space-y-1.5 sm:col-span-2">
+                  <Label htmlFor="task-image">Upload Image</Label>
+                  <Input
+                    id="task-image"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
+                  />
+                  {imageFile ? (
+                    <p className="text-xs text-slate-500">
+                      {imageFile.name} · {Math.max(1, Math.round(imageFile.size / 1024))} KB
+                    </p>
+                  ) : null}
+                </div>
+                <div className="sm:col-span-2">
+                  <Button type="submit" disabled={busy} className="shrink-0 gap-1.5">
+                    <Plus className="h-4 w-4" /> {busy ? "Menyimpan..." : "Tambah Task"}
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>
         </Card>
       )}
 
-      <Card className="border-slate-200">
+      <Card className="gap-0 border-slate-200 py-0">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">All Tasks ({initialTasks.length})</CardTitle>
         </CardHeader>
@@ -438,7 +469,7 @@ export function TaskCrudClient({
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs"
           onClick={() => setPreviewTask(null)}
         >
-          <div className="relative max-h-[90vh] max-w-3xl" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-[92vw] max-w-5xl" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               onClick={() => setPreviewTask(null)}
@@ -450,7 +481,7 @@ export function TaskCrudClient({
             <img
               src={`/task/image/${previewTask.id}`}
               alt={`Gambar task ${previewTask.task_name}`}
-              className="max-h-[85vh] rounded-lg bg-white object-contain"
+              className="max-h-[85vh] w-full rounded-lg bg-white object-contain"
             />
             <p className="mt-2 text-center text-xs text-white/80">
               #{previewTask.id} · {previewTask.task_name}
