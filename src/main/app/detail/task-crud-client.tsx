@@ -17,6 +17,7 @@ export interface TaskRow {
   status: string;
   date_entry: string | null;
   image_key?: string | null;
+  payment?: { id: number; amount: number; method: string; status: string; date: string | null } | null;
 }
 
 const STATUS_OPTIONS = [
@@ -36,6 +37,10 @@ const PAY_STATUS_OPTIONS = [
   { value: "paid", label: "Sudah dibayar" },
   { value: "unpaid", label: "Belum dibayar" },
 ];
+
+function formatRupiah(value: number): string {
+  return new Intl.NumberFormat("id-ID").format(value);
+}
 
 export function TaskCrudClient({
   initialTasks,
@@ -60,6 +65,7 @@ export function TaskCrudClient({
   const [payMethod, setPayMethod] = useState("transfer");
   const [payStatus, setPayStatus] = useState("paid");
   const [payDate, setPayDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const payLocked = payTask?.payment?.status === "paid";
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -120,6 +126,7 @@ export function TaskCrudClient({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...(payTask.payment ? { id: payTask.payment.id } : {}),
           task_id: payTask.id,
           amount,
           payment_method: payMethod,
@@ -286,14 +293,15 @@ export function TaskCrudClient({
                           variant="outline"
                           onClick={() => {
                             setPayTask(t);
-                            setPayAmount("");
-                            setPayMethod("transfer");
-                            setPayStatus("paid");
-                            setPayDate(new Date().toISOString().slice(0, 10));
+                            setPayAmount(t.payment ? String(t.payment.amount) : "");
+                            setPayMethod(t.payment?.method || "transfer");
+                            setPayStatus(t.payment?.status || "paid");
+                            setPayDate(t.payment?.date || new Date().toISOString().slice(0, 10));
                           }}
                           className="w-44 justify-start gap-1.5 text-xs"
                         >
-                          <CreditCard className="h-3.5 w-3.5" /> Konfirmasi Pembayaran
+                          <CreditCard className="h-3.5 w-3.5" />{" "}
+                          {t.payment?.status === "paid" ? "Lihat Pembayaran" : t.payment ? "Edit Pembayaran" : "Konfirmasi Pembayaran"}
                         </Button>
                         <Button
                           size="sm"
@@ -329,7 +337,9 @@ export function TaskCrudClient({
           >
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Konfirmasi Pembayaran Lunas</h3>
+                <h3 className="text-sm font-semibold text-slate-900">
+                  {payLocked ? "Detail Pembayaran" : payTask.payment ? "Edit Pembayaran" : "Konfirmasi Pembayaran"}
+                </h3>
                 <p className="text-xs text-slate-500">
                   #{payTask.id} · {payTask.task_name}
                 </p>
@@ -342,6 +352,33 @@ export function TaskCrudClient({
                 <X className="h-4 w-4" />
               </button>
             </div>
+            {payLocked ? (
+              <div className="space-y-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600">Total dibayar</span>
+                  <span className="font-semibold text-emerald-800">
+                    Rp {formatRupiah(Number(payTask.payment?.amount ?? 0))}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600">Metode</span>
+                  <span className="font-medium text-slate-900">{payTask.payment?.method || "-"}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600">Status</span>
+                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
+                    Sudah dibayar
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600">Tanggal</span>
+                  <span className="font-medium text-slate-900">{payTask.payment?.date || "-"}</span>
+                </div>
+                <p className="pt-1 text-xs text-slate-500">
+                  Pembayaran yang sudah dikonfirmasi tidak bisa diubah.
+                </p>
+              </div>
+            ) : (
             <form onSubmit={handlePaySubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <Label>Total Dibayar (Rp)</Label>
@@ -386,6 +423,7 @@ export function TaskCrudClient({
                 </Button>
               </div>
             </form>
+            )}
           </div>
         </div>
       )}
