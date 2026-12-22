@@ -155,7 +155,7 @@ export function ProfileFormClient({
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Profil Saya</CardTitle>
         </CardHeader>
-        <CardContent className="flex flex-col gap-5 pt-5">
+        <CardContent className="flex flex-col gap-5 pt-5 pb-5">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
             <div className="flex flex-col items-center gap-2 sm:w-32 sm:shrink-0">
               <label className="group relative block h-24 w-24 cursor-pointer">
