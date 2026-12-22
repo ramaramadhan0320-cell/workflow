@@ -85,7 +85,7 @@ export function AppShell({
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
       {/* Desktop collapsible sidebar */}
       <aside
-        className={`hidden shrink-0 flex-col border-r border-slate-800 bg-slate-950 text-slate-100 transition-all duration-200 md:flex ${
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-slate-800 bg-slate-950 text-slate-100 transition-all duration-200 md:flex ${
           desktopOpen ? "w-64" : "w-0 overflow-hidden border-r-0"
         }`}
       >
