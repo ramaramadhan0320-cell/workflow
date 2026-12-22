@@ -14,45 +14,10 @@ export default async function AbsensiPage() {
     .findMany({ where: { user_id: Number(auth.sub) }, orderBy: { tanggal: "desc" }, take: 30 })
     .catch(() => []);
 
-  const profile = await prisma.user
-    .findUnique({
-      where: { id: Number(auth.sub) },
-      select: {
-        id: true,
-        username: true,
-        email: true,
-        alamat: true,
-        pendidikan_terakhir: true,
-        tempat_lahir: true,
-        tanggal_lahir: true,
-        tahun_mulai_bekerja: true,
-        avatar_key: true,
-        profile: true,
-      },
-    })
-    .catch(() => null);
-
   return (
     <AppShell username={auth.username} role={auth.role} title="Attendance" subtitle={`${records.length} logs`}>
       <div className="space-y-6">
-        <AbsenActionClient
-          profile={
-            profile
-              ? {
-                  id: profile.id,
-                  username: profile.username,
-                  email: profile.email,
-                  alamat: profile.alamat,
-                  pendidikan_terakhir: profile.pendidikan_terakhir,
-                  tempat_lahir: profile.tempat_lahir,
-                  tanggal_lahir: profile.tanggal_lahir ? profile.tanggal_lahir.toISOString().slice(0, 10) : null,
-                  tahun_mulai_bekerja: profile.tahun_mulai_bekerja,
-                  avatar_key: profile.avatar_key,
-                  legacy_profile: profile.profile,
-                }
-              : null
-          }
-        />
+        <AbsenActionClient />
         <Card className="gap-0 border-slate-200 py-0">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Riwayat Kehadiran</CardTitle>

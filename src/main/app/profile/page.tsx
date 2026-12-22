@@ -17,6 +17,18 @@ export default async function ProfilePage() {
       <ProfileFormClient
         userId={Number(auth.sub)}
         username={auth.username}
+        profile={{
+          id: Number(auth.sub),
+          username: auth.username,
+          email: user?.email ?? null,
+          alamat: user?.alamat ?? null,
+          pendidikan_terakhir: user?.pendidikan_terakhir ?? null,
+          tempat_lahir: user?.tempat_lahir ?? null,
+          tanggal_lahir: user?.tanggal_lahir ? user.tanggal_lahir.toISOString().slice(0, 10) : null,
+          tahun_mulai_bekerja: user?.tahun_mulai_bekerja ?? null,
+          avatar_key: user?.avatar_key ?? null,
+          legacy_profile: user?.profile ?? null,
+        }}
         initial={{
           email: user?.email ?? "",
           alamat: user?.alamat ?? "",
