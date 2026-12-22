@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
+import { materializeAlfa } from "@/lib/attendance";
 import { calculateMonthlyPayroll, getMonthEndPayoutDate } from "@/lib/salary";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,6 +12,7 @@ export default async function PaymentPage() {
   if (!auth) redirect("/login");
 
   const userId = Number(auth.sub);
+  await materializeAlfa(userId);
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth() + 1;

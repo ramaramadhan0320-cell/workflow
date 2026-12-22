@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { materializeAlfa } from "@/lib/attendance";
 import { getAuthFromRequest } from "@/lib/request-auth";
 import { calculateMonthlyPayroll, getMonthEndPayoutDate } from "@/lib/salary";
 
@@ -8,6 +9,7 @@ export async function GET(req: NextRequest) {
   if (!auth) return NextResponse.json({ status: 401, message: "Unauthorized" }, { status: 401 });
 
   const userId = Number(auth.sub);
+  await materializeAlfa(userId);
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth() + 1;

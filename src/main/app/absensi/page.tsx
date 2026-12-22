@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
+import { materializeAlfa } from "@/lib/attendance";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { DeleteAttendanceButton } from "./delete-attendance-button";
 export default async function AbsensiPage() {
   const auth = await getAuthFromRequest();
   if (!auth) redirect("/login");
+  await materializeAlfa(Number(auth.sub));
 
   const records = await prisma.kehadiran
     .findMany({ where: { user_id: Number(auth.sub) }, orderBy: { tanggal: "desc" }, take: 30 })
