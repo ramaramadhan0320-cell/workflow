@@ -36,7 +36,8 @@ export function ReportCrudClient({ initialReports }: { initialReports: ReportRow
         body: JSON.stringify({
           nama_transaksi: nama,
           tipe_transaksi: tipe,
-          harga: tipe === "pengeluaran" ? amount : 0,
+          // Only "pemasukan" adds to the balance; pengeluaran, cashbon and bonus are outflows.
+          harga: tipe === "pemasukan" ? 0 : amount,
           harga_masuk: tipe === "pemasukan" ? amount : 0,
         }),
       });
@@ -81,6 +82,8 @@ export function ReportCrudClient({ initialReports }: { initialReports: ReportRow
             >
               <option value="pengeluaran">Pengeluaran</option>
               <option value="pemasukan">Pemasukan</option>
+              <option value="cashbon">Cashbon</option>
+              <option value="bonus">Bonus</option>
             </select>
             <Input type="number" min="1" placeholder="Nominal (Rp)" value={nominal} onChange={(e) => setNominal(e.target.value)} required />
             <Button type="submit" disabled={busy} className="gap-1.5">
