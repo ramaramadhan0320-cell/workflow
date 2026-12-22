@@ -158,14 +158,16 @@ export function ProfileFormClient({
         <CardContent className="flex flex-col gap-5 pt-5">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
             <div className="flex flex-col items-center gap-2 sm:w-32 sm:shrink-0">
-              <ProfileAvatar
-                key={photoKey ?? "none"}
-                userId={profile.id}
-                username={profile.username}
-                photoKey={photoKey}
-              />
-              <label className="cursor-pointer text-xs font-medium text-blue-600 hover:underline">
-                {photoBusy ? "Mengunggah..." : photoKey ? "Ganti foto" : "Unggah foto"}
+              <label className="group relative block h-24 w-24 cursor-pointer">
+                <ProfileAvatar
+                  key={photoKey ?? "none"}
+                  userId={profile.id}
+                  username={profile.username}
+                  photoKey={photoKey}
+                />
+                <span className="absolute inset-0 flex items-center justify-center rounded-full bg-slate-950/50 px-2 text-center text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                  {photoBusy ? "Mengunggah..." : "Ganti photo profile"}
+                </span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
