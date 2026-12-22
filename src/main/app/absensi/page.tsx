@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getJakartaDate } from "@/lib/date";
 import { AbsenActionClient } from "./absen-action-client";
 
 export default async function AbsensiPage() {
@@ -13,6 +14,12 @@ export default async function AbsensiPage() {
   const records = await prisma.kehadiran
     .findMany({ where: { user_id: Number(auth.sub) }, orderBy: { tanggal: "desc" }, take: 30 })
     .catch(() => []);
+
+  const todayRecord = await prisma.kehadiran
+    .findUnique({
+      where: { user_id_tanggal: { user_id: Number(auth.sub), tanggal: getJakartaDate() } },
+    })
+    .catch(() => null);
 
   const me = await prisma.user
     .findUnique({
@@ -35,6 +42,7 @@ export default async function AbsensiPage() {
     <AppShell username={auth.username} role={auth.role} title="Attendance" subtitle={`${records.length} logs`}>
       <div className="space-y-6">
         <AbsenActionClient
+          today={todayRecord ? { status: todayRecord.status, jamMasuk: todayRecord.jam_masuk } : null}
           profile={{
             id: Number(auth.sub),
             username: me?.username ?? auth.username,
@@ -62,7 +70,10 @@ export default async function AbsensiPage() {
             <tbody className="divide-y">
               {records.map((r) => (
                 <tr key={r.id} className="hover:bg-slate-50">
-                  <td className="px-5 py-3 font-medium text-slate-900">{r.tanggal.toISOString().slice(0, 10)}</td>
+                  <td className="px-5 py-3 font-medium text-slate-900">
+                    {r.tanggal.toISOString().slice(0, 10)}
+                    {r.jam_masuk ? <span className="ml-2 font-mono text-xs text-slate-500">{r.jam_masuk}</span> : null}
+                  </td>
                   <td className="px-5 py-3 text-right"><StatusBadge status={r.status} /></td>
                 </tr>
               ))}

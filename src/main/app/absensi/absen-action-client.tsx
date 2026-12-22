@@ -24,10 +24,22 @@ function Info({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function AbsenActionClient({ profile }: { profile: ProfileSummaryData | null }) {
+export interface TodayAttendance {
+  status: string;
+  jamMasuk: string | null;
+}
+
+export function AbsenActionClient({
+  profile,
+  today,
+}: {
+  profile: ProfileSummaryData | null;
+  today: TodayAttendance | null;
+}) {
   const router = useRouter();
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const locked = Boolean(today);
 
   async function handleAbsen(status: string) {
     setBusy(true);
@@ -68,15 +80,35 @@ export function AbsenActionClient({ profile }: { profile: ProfileSummaryData | n
       )}
 
       <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4">
-        <Button onClick={() => handleAbsen("hadir")} disabled={busy} className="gap-1.5">
+        <Button
+          onClick={() => handleAbsen("hadir")}
+          disabled={busy || locked}
+          className="gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700"
+        >
           <CheckCircle2 className="h-4 w-4" /> Absen Hadir
         </Button>
-        <Button variant="outline" onClick={() => handleAbsen("izin")} disabled={busy}>
+        <Button
+          variant="outline"
+          onClick={() => handleAbsen("izin")}
+          disabled={busy || locked}
+          className="border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"
+        >
           Izin
         </Button>
-        <Button variant="outline" onClick={() => handleAbsen("sakit")} disabled={busy}>
+        <Button
+          variant="outline"
+          onClick={() => handleAbsen("sakit")}
+          disabled={busy || locked}
+          className="border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100"
+        >
           Sakit
         </Button>
+        {today && (
+          <span className="text-sm text-slate-600">
+            Sudah tercatat hari ini: <span className="font-semibold capitalize">{today.status}</span>
+            {today.jamMasuk ? ` pukul ${today.jamMasuk}` : ""}
+          </span>
+        )}
         {msg && <span className="text-sm text-emerald-700">{msg}</span>}
       </div>
     </CollapsibleCard>
