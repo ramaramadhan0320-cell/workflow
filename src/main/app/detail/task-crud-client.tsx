@@ -66,6 +66,7 @@ export function TaskCrudClient({
   const [payStatus, setPayStatus] = useState("paid");
   const [payDate, setPayDate] = useState(() => new Date().toISOString().slice(0, 10));
   const payLocked = payTask?.payment?.status === "paid";
+  const [previewTask, setPreviewTask] = useState<TaskRow | null>(null);
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -248,9 +249,9 @@ export function TaskCrudClient({
                 <th className="px-5 py-3">Task Name</th>
                 <th className="px-5 py-3">Consumer</th>
                 <th className="px-5 py-3">Entry Date</th>
-                <th className="px-5 py-3">Image</th>
                 <th className="px-5 py-3">Status</th>
                 {isAdmin && <th className="px-5 py-3 text-right">Actions</th>}
+                <th className="px-5 py-3 text-right">Image</th>
               </tr>
             </thead>
             <tbody className="divide-y">
@@ -260,20 +261,6 @@ export function TaskCrudClient({
                   <td className="px-5 py-3 font-medium text-slate-900">{t.task_name}</td>
                   <td className="px-5 py-3 text-slate-600">{t.consumer ?? "-"}</td>
                   <td className="px-5 py-3 text-slate-600">{t.date_entry ?? "-"}</td>
-                  <td className="px-5 py-3">
-                    {t.image_key ? (
-                      <a
-                        href={`/task/image/${t.id}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-xs font-medium text-blue-600 hover:underline"
-                      >
-                        Lihat
-                      </a>
-                    ) : (
-                      <span className="text-slate-400">-</span>
-                    )}
-                  </td>
                   <td className="px-5 py-3">
                     {isAdmin ? (
                       <StatusSelect
@@ -314,6 +301,24 @@ export function TaskCrudClient({
                       </div>
                     </td>
                   )}
+                  <td className="px-5 py-3 text-right">
+                    {t.image_key ? (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewTask(t)}
+                        aria-label={`Perbesar gambar task ${t.task_name}`}
+                        className="inline-block rounded-md border border-slate-200 transition hover:ring-2 hover:ring-slate-300"
+                      >
+                        <img
+                          src={`/task/image/${t.id}`}
+                          alt={`Gambar task ${t.task_name}`}
+                          className="h-10 w-10 rounded-md object-cover"
+                        />
+                      </button>
+                    ) : (
+                      <span className="text-slate-400">-</span>
+                    )}
+                  </td>
                 </tr>
               ))}
               {initialTasks.length === 0 && (
@@ -424,6 +429,32 @@ export function TaskCrudClient({
               </div>
             </form>
             )}
+          </div>
+        </div>
+      )}
+
+      {previewTask && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs"
+          onClick={() => setPreviewTask(null)}
+        >
+          <div className="relative max-h-[90vh] max-w-3xl" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setPreviewTask(null)}
+              aria-label="Tutup preview"
+              className="absolute -right-3 -top-3 rounded-full bg-white p-1.5 text-slate-600 shadow-md hover:bg-slate-100"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <img
+              src={`/task/image/${previewTask.id}`}
+              alt={`Gambar task ${previewTask.task_name}`}
+              className="max-h-[85vh] rounded-lg bg-white object-contain"
+            />
+            <p className="mt-2 text-center text-xs text-white/80">
+              #{previewTask.id} · {previewTask.task_name}
+            </p>
           </div>
         </div>
       )}
