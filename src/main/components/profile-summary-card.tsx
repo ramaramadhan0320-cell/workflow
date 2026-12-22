@@ -41,7 +41,7 @@ export function ProfileSummaryCard({
       <CardHeader className="border-b bg-slate-50/60 py-3.5">
         <CardTitle className="text-sm font-semibold">{title}</CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-5 pt-5 sm:flex-row sm:items-start">
+      <CardContent className="flex flex-col gap-5 pt-5 pb-5 sm:flex-row sm:items-start">
         <div className="flex justify-center sm:w-32 sm:shrink-0">
           <ProfileAvatar userId={profile.id} username={profile.username} photoKey={profile.photo_key} />
         </div>
