@@ -48,6 +48,8 @@ describe("PRD v2.1 Business Logic", () => {
     expect(canTransitionTaskStatus("done", 1)).toBe(true);
     expect(canTransitionTaskStatus("payment pending", 0)).toBe(true);
     expect(canTransitionTaskStatus("pending", 0)).toBe(true);
+    expect(canTransitionTaskStatus("pending", 1)).toBe(false);
+    expect(canTransitionTaskStatus("payment pending", 1)).toBe(false);
   });
 
   it("computes daily report balance identically", () => {
