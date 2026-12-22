@@ -6,6 +6,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getJakartaDate } from "@/lib/date";
 import { AbsenActionClient } from "./absen-action-client";
+import { DeleteAttendanceButton } from "./delete-attendance-button";
 
 export default async function AbsensiPage() {
   const auth = await getAuthFromRequest();
@@ -74,7 +75,12 @@ export default async function AbsensiPage() {
                     {r.tanggal.toISOString().slice(0, 10)}
                     {r.jam_masuk ? <span className="ml-2 font-mono text-xs text-slate-500">{r.jam_masuk}</span> : null}
                   </td>
-                  <td className="px-5 py-3 text-right"><StatusBadge status={r.status} /></td>
+                  <td className="px-5 py-3 text-right">
+                    <div className="flex items-center justify-end gap-2">
+                      <StatusBadge status={r.status} />
+                      <DeleteAttendanceButton id={r.id} />
+                    </div>
+                  </td>
                 </tr>
               ))}
               {records.length === 0 && (
