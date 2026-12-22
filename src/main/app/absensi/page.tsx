@@ -3,7 +3,6 @@ import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
-import { ProfileSummaryCard } from "@/components/profile-summary-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AbsenActionClient } from "./absen-action-client";
 
@@ -35,7 +34,7 @@ export default async function AbsensiPage() {
   return (
     <AppShell username={auth.username} role={auth.role} title="Attendance" subtitle={`${records.length} logs`}>
       <div className="space-y-6">
-        <ProfileSummaryCard
+        <AbsenActionClient
           profile={{
             id: Number(auth.sub),
             username: me?.username ?? auth.username,
@@ -48,7 +47,6 @@ export default async function AbsensiPage() {
             photo_key: me?.avatar_key || me?.profile || null,
           }}
         />
-        <AbsenActionClient />
         <Card className="gap-0 border-slate-200 py-0">
         <CardHeader className="border-b bg-slate-50/60 py-3.5">
           <CardTitle className="text-sm font-semibold">Riwayat Kehadiran</CardTitle>
