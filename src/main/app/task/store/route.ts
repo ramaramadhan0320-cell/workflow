@@ -1,23 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import path from "path";
 import { prisma } from "@/lib/prisma";
 import { forbidden, getAuthFromRequest, isAdmin, unauthorized } from "@/lib/request-auth";
 import { normalizeTaskStatus } from "@/lib/task-workflow";
-import { sanitizeFilename } from "@/lib/files";
+import { sanitizeFilename, validateImageFile } from "@/lib/files";
 import { storagePut } from "@/lib/storage";
-
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
-const ALLOWED_IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp"]);
-
-export function validateTaskImage(fileName: string, size: number): string | null {
-  if (size <= 0) return "File gambar kosong";
-  if (size > MAX_IMAGE_BYTES) return "Ukuran gambar maksimal 5 MB";
-  const ext = path.extname(fileName).toLowerCase();
-  if (!ALLOWED_IMAGE_EXT.has(ext)) {
-    return `Ekstensi gambar tidak diizinkan (${ext || "tanpa ekstensi"})`;
-  }
-  return null;
-}
 
 function parseDateEntry(value: unknown): Date {
   if (!value) return new Date();
@@ -58,7 +44,7 @@ export async function POST(req: NextRequest) {
   let imageName: string | null = null;
   let imageKey: string | null = null;
   if (image) {
-    const imageError = validateTaskImage(image.name, image.size);
+    const imageError = validateImageFile(image.name, image.size);
     if (imageError) return NextResponse.json({ status: 400, message: imageError }, { status: 400 });
 
     imageName = image.name;

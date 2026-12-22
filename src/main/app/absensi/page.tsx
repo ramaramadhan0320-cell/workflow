@@ -18,6 +18,7 @@ export default async function AbsensiPage() {
     .findUnique({
       where: { id: Number(auth.sub) },
       select: {
+        id: true,
         username: true,
         email: true,
         alamat: true,
@@ -25,6 +26,8 @@ export default async function AbsensiPage() {
         tempat_lahir: true,
         tanggal_lahir: true,
         tahun_mulai_bekerja: true,
+        avatar_key: true,
+        profile: true,
       },
     })
     .catch(() => null);
@@ -36,8 +39,16 @@ export default async function AbsensiPage() {
           profile={
             profile
               ? {
-                  ...profile,
+                  id: profile.id,
+                  username: profile.username,
+                  email: profile.email,
+                  alamat: profile.alamat,
+                  pendidikan_terakhir: profile.pendidikan_terakhir,
+                  tempat_lahir: profile.tempat_lahir,
                   tanggal_lahir: profile.tanggal_lahir ? profile.tanggal_lahir.toISOString().slice(0, 10) : null,
+                  tahun_mulai_bekerja: profile.tahun_mulai_bekerja,
+                  avatar_key: profile.avatar_key,
+                  legacy_profile: profile.profile,
                 }
               : null
           }
