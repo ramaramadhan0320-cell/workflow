@@ -30,10 +30,15 @@ export default async function ProfilePage() {
           legacy_profile: user?.profile ?? null,
         }}
         initial={{
+          username: user?.username ?? auth.username,
           email: user?.email ?? "",
           alamat: user?.alamat ?? "",
           bank_tujuan: user?.bank_tujuan ?? "",
           nomor_rekening: user?.nomor_rekening ?? "",
+          pendidikan_terakhir: user?.pendidikan_terakhir ?? "",
+          tempat_lahir: user?.tempat_lahir ?? "",
+          tanggal_lahir: user?.tanggal_lahir ? user.tanggal_lahir.toISOString().slice(0, 10) : "",
+          tahun_mulai_bekerja: user?.tahun_mulai_bekerja ?? "",
         }}
       />
     </AppShell>
