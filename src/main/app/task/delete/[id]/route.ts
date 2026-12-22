@@ -13,8 +13,27 @@ export async function DELETE(
 
   const { id } = await params;
   try {
-    await prisma.task.delete({ where: { id: Number(id) } });
-    return NextResponse.json({ status: 200, message: "Task deleted" });
+    const task = await prisma.task.findUnique({ where: { id: Number(id) } });
+    if (!task) {
+      return NextResponse.json({ status: 404, message: "Task tidak ditemukan" }, { status: 404 });
+    }
+
+    const [payments, ledger] = await prisma.$transaction([
+      prisma.payment.deleteMany({ where: { task_id: task.id } }),
+      // Ledger rows created by a payment carry the task name in their label.
+      prisma.report.deleteMany({
+        where: {
+          source_type: "sistem",
+          nama_transaksi: { startsWith: `Pembayaran Task #${task.id}: ` },
+        },
+      }),
+      prisma.task.delete({ where: { id: task.id } }),
+    ]);
+
+    return NextResponse.json({
+      status: 200,
+      message: `Task deleted (${payments.count} pembayaran, ${ledger.count} entri laporan ikut dihapus)`,
+    });
   } catch (err) {
     return handlePrismaError(err);
   }
