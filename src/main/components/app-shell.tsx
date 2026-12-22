@@ -52,7 +52,7 @@ export function AppShell({
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-3 py-3">
+      <div className="flex-1 overflow-y-auto px-3 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <SidebarNav role={role} onNavigate={() => setMobileOpen(false)} />
       </div>
 
