@@ -6,6 +6,7 @@ import { Plus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CollapsibleCard } from "@/components/collapsible-card";
 import { StatusBadge } from "@/components/status-badge";
 
 export interface AnnouncementRow {
@@ -54,20 +55,15 @@ export function AnnouncementCrudClient({
 
   return (
     <div className="space-y-6">
-      <Card className="border-slate-200">
-        <CardHeader className="border-b bg-slate-50/60 py-3.5">
-          <CardTitle className="text-sm font-semibold">Buat Pengumuman</CardTitle>
-        </CardHeader>
-        <CardContent className="pt-4">
-          <form onSubmit={handleCreate} className="space-y-3">
-            <Input placeholder="Judul pengumuman..." value={title} onChange={(e) => setTitle(e.target.value)} required />
-            <Input placeholder="Isi pengumuman..." value={content} onChange={(e) => setContent(e.target.value)} required />
-            <Button type="submit" disabled={busy} className="gap-1.5">
-              <Plus className="h-4 w-4" /> Publish
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+      <CollapsibleCard title="Buat Pengumuman">
+        <form onSubmit={handleCreate} className="space-y-3">
+          <Input placeholder="Judul pengumuman..." value={title} onChange={(e) => setTitle(e.target.value)} required />
+          <Input placeholder="Isi pengumuman..." value={content} onChange={(e) => setContent(e.target.value)} required />
+          <Button type="submit" disabled={busy} className="gap-1.5">
+            <Plus className="h-4 w-4" /> Publish
+          </Button>
+        </form>
+      </CollapsibleCard>
 
       <div className="space-y-3">
         {initialItems.map((a) => (
