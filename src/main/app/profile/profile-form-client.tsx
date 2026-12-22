@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QrModal } from "@/components/qr-modal";
+import { ProfileAvatar } from "@/components/profile-avatar";
 
 export interface ProfileSummary {
   id: number;
@@ -65,7 +66,6 @@ export function ProfileFormClient({
   const [showQr, setShowQr] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
-  const [photoFailed, setPhotoFailed] = useState(false);
 
   const [name, setName] = useState(initial.username);
   const [email, setEmail] = useState(initial.email);
@@ -84,7 +84,6 @@ export function ProfileFormClient({
   const [pwMsg, setPwMsg] = useState("");
 
   const photoKey = profile.avatar_key || profile.legacy_profile;
-  const showPhoto = Boolean(photoKey) && !photoFailed;
 
   async function handlePhoto(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -98,7 +97,6 @@ export function ProfileFormClient({
       const data = await res.json().catch(() => ({}));
       setProfileMsg(data.message || (res.ok ? "Foto profil diperbarui" : "Gagal mengunggah foto"));
       if (res.ok) {
-        setPhotoFailed(false);
         router.refresh();
       }
     } finally {
@@ -160,18 +158,12 @@ export function ProfileFormClient({
         <CardContent className="flex flex-col gap-5 pt-5">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
             <div className="flex flex-col items-center gap-2 sm:w-32 sm:shrink-0">
-              {showPhoto ? (
-                <img
-                  src={`/profile/photo/${profile.id}?v=${encodeURIComponent(photoKey ?? "")}`}
-                  alt={`Foto profil ${profile.username}`}
-                  onError={() => setPhotoFailed(true)}
-                  className="h-24 w-24 rounded-full border border-slate-200 object-cover"
-                />
-              ) : (
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-slate-900 text-2xl font-semibold text-white">
-                  {profile.username.slice(0, 2).toUpperCase()}
-                </div>
-              )}
+              <ProfileAvatar
+                key={photoKey ?? "none"}
+                userId={profile.id}
+                username={profile.username}
+                photoKey={photoKey}
+              />
               <label className="cursor-pointer text-xs font-medium text-blue-600 hover:underline">
                 {photoBusy ? "Mengunggah..." : photoKey ? "Ganti foto" : "Unggah foto"}
                 <input

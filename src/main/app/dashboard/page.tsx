@@ -5,19 +5,52 @@ import { getAuthFromRequest } from "@/lib/request-auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
+import { ProfileAvatar } from "@/components/profile-avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+function formatDate(isoDate: string | null): string {
+  if (!isoDate) return "-";
+  const [year, month, day] = isoDate.slice(0, 10).split("-");
+  if (!year || !month || !day) return isoDate;
+  return `${day}-${month}-${year}`;
+}
+
+function Info({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</dt>
+      <dd className="mt-0.5 font-medium text-slate-900">{value}</dd>
+    </div>
+  );
+}
 
 export default async function DashboardPage() {
   const user = await getAuthFromRequest();
   if (!user) redirect("/login");
 
-  const [taskCount, userCount, annCount, warehouseCount, recentTasks, recentAnns] = await Promise.all([
+  const [taskCount, userCount, annCount, warehouseCount, recentTasks, recentAnns, me] = await Promise.all([
     prisma.task.count().catch(() => 0),
     prisma.user.count({ where: { deleted_at: null } }).catch(() => 0),
     prisma.announcement.count().catch(() => 0),
     prisma.warehouseItem.count().catch(() => 0),
     prisma.task.findMany({ orderBy: { id: "desc" }, take: 5 }).catch(() => []),
     prisma.announcement.findMany({ orderBy: { created_at: "desc" }, take: 5 }).catch(() => []),
+    prisma.user
+      .findUnique({
+        where: { id: Number(user.sub) },
+        select: {
+          username: true,
+          email: true,
+          alamat: true,
+          pendidikan_terakhir: true,
+          tempat_lahir: true,
+          tanggal_lahir: true,
+          tahun_mulai_bekerja: true,
+          avatar_key: true,
+          profile: true,
+        },
+      })
+      .catch(() => null),
   ]);
 
   const kpis = [
@@ -30,6 +63,32 @@ export default async function DashboardPage() {
   return (
     <AppShell username={user.username} role={user.role} title="Executive Dashboard" subtitle="Ringkasan operasional real-time">
       <div className="space-y-6">
+        <Card className="gap-0 border-slate-200 py-0">
+          <CardHeader className="border-b bg-slate-50/60 py-3.5">
+            <CardTitle className="text-sm font-semibold">Profil Saya</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-5 pt-5 sm:flex-row sm:items-start">
+            <div className="flex justify-center sm:w-32 sm:shrink-0">
+              <ProfileAvatar
+                userId={Number(user.sub)}
+                username={me?.username ?? user.username}
+                photoKey={me?.avatar_key || me?.profile || null}
+              />
+            </div>
+            <dl className="grid flex-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              <Info label="Nama" value={me?.username ?? user.username} />
+              <Info label="Email" value={me?.email || "-"} />
+              <Info label="Alamat" value={me?.alamat || "-"} />
+              <Info label="Pendidikan Terakhir" value={me?.pendidikan_terakhir || "-"} />
+              <Info
+                label="Tempat, Tanggal Lahir"
+                value={`${me?.tempat_lahir || "-"}, ${formatDate(me?.tanggal_lahir ? me.tanggal_lahir.toISOString() : null)}`}
+              />
+              <Info label="Mulai Bekerja" value={me?.tahun_mulai_bekerja || "-"} />
+            </dl>
+          </CardContent>
+        </Card>
+
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {kpis.map(({ label, value, href, icon: Icon, tone }) => (
             <Link key={label} href={href} className="group block">
